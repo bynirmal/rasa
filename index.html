@@ -1186,6 +1186,13 @@
 
     async function refreshTableOpenOrders() {
       try {
+        const tObj = tables.find(x => Number(x.table_number) === Number(activeTable));
+        // If owner has marked the table Empty/Free, never display old orders to a new customer
+        if (tObj && tObj.status === 'Free') {
+          tableOpenOrders = [];
+          renderTableOpenOrders();
+          return;
+        }
         tableOpenOrders = await RasaDB.fetchOpenOrdersForTable(activeTable);
         renderTableOpenOrders();
       } catch (_) {}
@@ -1224,6 +1231,12 @@
         const [items, tbls] = await Promise.all([RasaDB.fetchMenuItems(), RasaDB.fetchTables()]);
         menuItems = items;
         if (tbls && tbls.length) tables = tbls;
+        // If a new customer scans a QR for an Empty (Free) table, start with a fresh empty cart
+        const currentTableObj = tables.find(x => Number(x.table_number) === Number(activeTable));
+        if (hadTableParam && currentTableObj && currentTableObj.status === 'Free') {
+          cart = {};
+          saveCartForTable(activeTable);
+        }
         updateTableUI();
         renderCategoryControls();
         renderMenu();
