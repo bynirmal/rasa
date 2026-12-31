@@ -527,9 +527,15 @@
           <span id="place-order-btn-label">Place Order</span>
         </button>
 
-        <div id="order-success-banner" hidden class="mt-sm p-md rounded-DEFAULT bg-surface-elevated border border-veg text-warm-ivory">
-          <p class="font-body text-label-lg text-veg">Order Sent to Kitchen!</p>
-          <p id="order-success-detail" class="font-body text-label-sm text-ivory-muted mt-xs">Your order is now live on the Owner Display via Supabase.</p>
+        <div id="order-success-banner" hidden class="mt-sm p-md rounded-DEFAULT bg-surface-elevated border border-status-preparing text-warm-ivory flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <p class="font-body text-label-lg text-status-preparing flex items-center gap-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">skillet</span>
+              Order Confirmed • Preparing
+            </p>
+            <span class="px-2 py-0.5 rounded-full bg-status-preparing text-on-status-preparing text-[11px] font-semibold">Preparing</span>
+          </div>
+          <p id="order-success-detail" class="font-body text-label-sm text-ivory-muted">Your order is now being prepared for your table.</p>
         </div>
         <div id="order-error-banner" hidden class="mt-sm p-md rounded-DEFAULT bg-surface-elevated border border-nonveg text-warm-ivory">
           <p class="font-body text-label-sm text-nonveg" id="order-error-detail">Could not place order. Please try again.</p>
@@ -1031,9 +1037,13 @@
         document.getElementById('cooking-notes').value = '';
         renderMenu();
         renderCart();
-        document.getElementById('order-success-detail').textContent = `Order ${created.order_code || ''} for Table ${activeTable} (${RasaDB.formatINR(totalAmount)}) is now live on the Owner Display.`;
+        document.getElementById('order-success-detail').textContent = `Order ${created.order_code || ''} for Table ${activeTable} (${RasaDB.formatINR(totalAmount)}) is confirmed and now Preparing in our kitchen!`;
         okBanner.hidden = false;
         await refreshTableOpenOrders();
+        const trackerSection = document.getElementById('table-orders-section');
+        if (trackerSection && !trackerSection.hidden) {
+          trackerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       } catch (err) {
         console.error(err);
         document.getElementById('order-error-detail').textContent = 'Order saved locally. Supabase sync warning: ' + (err.message || err);
@@ -1121,14 +1131,25 @@
              <span class="text-royal-gold tabular-nums shrink-0">${RasaDB.formatINR((i.price || 0) * (i.qty || 1))}</span>
            </li>`
         ).join('');
+        const stepIdx = o.status === 'Served' ? 2 : (o.status === 'Preparing' ? 1 : 0);
+        const stepCls = (idx) => idx <= stepIdx
+          ? (o.status === 'Served' ? 'text-status-served font-semibold' : 'text-status-preparing font-semibold')
+          : 'text-ivory-dim';
         return `
-          <article class="rounded-lg bg-charcoal border border-gold-hairline p-md flex flex-col gap-sm">
+          <article class="rounded-lg bg-charcoal border ${o.status === 'Preparing' ? 'border-status-preparing' : 'border-gold-hairline'} p-md flex flex-col gap-sm">
             <div class="flex items-center justify-between gap-sm pb-xs border-b border-outline">
               <div>
-                <span class="font-mono text-mono-sm text-royal-gold">${o.order_code}</span>
+                <span class="font-mono text-mono-sm text-royal-gold">${o.order_code} • Table ${activeTable}</span>
                 <span class="block text-label-sm text-ivory-dim">${RasaDB.formatRelativeTime(o.created_at)}</span>
               </div>
               <span class="px-sm py-0.5 rounded-full text-label-sm font-semibold ${statusPillClass(o.status)}">${o.status}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] bg-obsidian rounded-DEFAULT px-sm py-xs border border-outline">
+              <span class="${stepCls(0)}">Confirmed</span>
+              <span class="text-outline">→</span>
+              <span class="${stepCls(1)}">Preparing</span>
+              <span class="text-outline">→</span>
+              <span class="${stepCls(2)}">Served</span>
             </div>
             <ul class="flex flex-col gap-xs">${itemsHtml}</ul>
             ${o.note && o.note !== 'Standard spice level' ? `<p class="text-label-sm text-ivory-dim italic">Note: ${o.note}</p>` : ''}

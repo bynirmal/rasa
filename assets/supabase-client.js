@@ -136,7 +136,7 @@
       subtotal: Math.round(payload.subtotal),
       gst: Math.round(payload.gst),
       total_amount: Math.round(payload.totalAmount),
-      status: 'Pending'
+      status: 'Preparing'
     };
 
     // Always sync to localStorage for instant cross-tab visibility
