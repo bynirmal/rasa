@@ -637,6 +637,28 @@
     </form>
   </dialog>
 
+  <!-- Thank You / Table Closed Modal (Shown automatically when owner closes table after payment) -->
+  <dialog id="thank-you-modal" aria-labelledby="thank-you-title" class="rounded-xl bg-charcoal/95 backdrop-blur-md border-2 border-royal-gold text-warm-ivory p-xl max-w-md w-[94vw] text-center">
+    <div class="flex flex-col items-center gap-md">
+      <div class="w-16 h-16 rounded-full bg-royal-gold/15 border border-royal-gold flex items-center justify-center">
+        <span class="material-symbols-outlined text-royal-gold text-headline-lg" style="font-variation-settings:'FILL' 1;" aria-hidden="true">verified</span>
+      </div>
+      <div>
+        <span id="thank-you-table-badge" class="inline-block px-md py-xs rounded-full bg-surface-elevated border border-gold-hairline text-royal-gold text-label-sm font-semibold mb-sm">Table Closed • Payment Done</span>
+        <h2 id="thank-you-title" class="font-headline text-headline-md text-warm-ivory">Thank You for Choosing Rasa by Vivana!</h2>
+        <p class="font-body text-body-md text-ivory-muted mt-sm">
+          We hope you enjoyed your dining experience at our Vizianagaram restaurant. Your table session is now closed — please visit us again soon!
+        </p>
+      </div>
+      <div class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline p-sm text-label-sm text-gold-muted">
+        4.6 ★ • Lower Tankbund Road, opp. LIC Building, Vizianagaram
+      </div>
+      <button id="close-thank-you-btn" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors">
+        <span>Close</span>
+      </button>
+    </div>
+  </dialog>
+
   <!-- Floating Mobile Cart Bar -->
   <div id="floating-cart-bar" hidden class="fixed bottom-4 inset-x-4 z-30 md:hidden">
     <button type="button" onclick="document.getElementById('cart-drawer').showModal()" class="w-full flex items-center justify-between px-lg py-md rounded-full bg-royal-gold text-on-royal-gold shadow-xl font-body font-semibold">
@@ -1169,6 +1191,24 @@
       } catch (_) {}
     }
 
+    const thankYouModal = document.getElementById('thank-you-modal');
+    const closeThankYouBtn = document.getElementById('close-thank-you-btn');
+    if (closeThankYouBtn && thankYouModal) {
+      closeThankYouBtn.addEventListener('click', () => thankYouModal.close());
+    }
+
+    function showThankYouForTable(tableNum) {
+      const badge = document.getElementById('thank-you-table-badge');
+      if (badge) badge.textContent = `Table ${tableNum} Closed • Payment Received`;
+      cart = {};
+      saveCartForTable(tableNum);
+      renderMenu();
+      renderCart();
+      if (thankYouModal && !thankYouModal.open) {
+        thankYouModal.showModal();
+      }
+    }
+
     // Bootstrap from Supabase
     async function init() {
       const hadTableParam = new URLSearchParams(window.location.search).has('table');
@@ -1200,8 +1240,13 @@
               await refreshTableOpenOrders();
             } catch (_) {}
           },
-          onOrders: async () => {
+          onOrders: async (payload) => {
+            const hadOpenOrders = tableOpenOrders.length > 0;
+            const closedThisTable = payload && payload.new && Number(payload.new.table_number) === Number(activeTable) && payload.new.is_closed === true;
             await refreshTableOpenOrders();
+            if (closedThisTable && hadOpenOrders && tableOpenOrders.length === 0) {
+              showThankYouForTable(activeTable);
+            }
           }
         });
       } catch (err) {

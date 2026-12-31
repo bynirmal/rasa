@@ -87,7 +87,7 @@
     if (!sb) return null;
     const { error } = await sb
       .from('orders')
-      .update({ is_closed: true })
+      .update({ status: 'Served', is_closed: true })
       .eq('table_number', Number(tableNumber))
       .eq('is_closed', false);
     if (error) throw error;

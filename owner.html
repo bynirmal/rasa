@@ -410,6 +410,13 @@
                 <button type="button" onclick="handleOrderStatus('${oid}', 'Preparing', ${order.table_number})" class="py-xs rounded-DEFAULT font-body text-label-sm border transition-colors ${order.status === 'Preparing' ? 'bg-status-preparing text-on-status-preparing border-status-preparing font-semibold' : 'bg-obsidian text-ivory-muted border-outline hover:border-gold-hairline'}">Preparing</button>
                 <button type="button" onclick="handleOrderStatus('${oid}', 'Served', ${order.table_number})" class="py-xs rounded-DEFAULT font-body text-label-sm border transition-colors ${order.status === 'Served' ? 'bg-status-served text-on-status-served border-status-served font-semibold' : 'bg-obsidian text-ivory-muted border-outline hover:border-gold-hairline'}">Served</button>
               </div>
+              ${order.is_closed
+                ? `<div class="mt-xs py-xs px-sm rounded-DEFAULT bg-obsidian border border-veg/40 text-veg text-center text-label-sm font-semibold">Table Closed • Payment Done</div>`
+                : `<button type="button" onclick="closeTableAfterPayment(${order.table_number})" class="mt-xs w-full inline-flex items-center justify-center gap-xs py-sm px-md rounded-DEFAULT bg-royal-gold text-on-royal-gold hover:bg-gold-bright font-body text-label-sm font-semibold transition-colors">
+                     <span class="material-symbols-outlined text-body-md" aria-hidden="true">payments</span>
+                     Payment Done • Close Table T${order.table_number}
+                   </button>`
+              }
             </footer>
           </article>
         `;
@@ -540,6 +547,33 @@
       }
       notifyQrAction(msg);
     }
+
+    window.closeTableAfterPayment = async function (tableNum) {
+      if (sessionStorage.getItem('rasa_owner_auth') !== 'true') {
+        document.getElementById('auth-gate').hidden = false;
+        return;
+      }
+      if (!confirm(`Confirm payment received and close Table ${tableNum}? Customer will see a Thank You message.`)) return;
+      try {
+        await RasaDB.setTableStatus(tableNum, 'Free');
+        orders.forEach(o => {
+          if (Number(o.table_number) === Number(tableNum) && !o.is_closed) {
+            o.status = 'Served';
+            o.is_closed = true;
+          }
+        });
+        const t = tables.find(x => Number(x.table_number) === Number(tableNum));
+        if (t) t.status = 'Free';
+        updateKPIs();
+        renderOrders();
+        renderOwnerTablesBar();
+        renderQrGrid();
+        showTableToast(`Table ${tableNum} closed • Thank You message sent!`);
+      } catch (err) {
+        console.error('Failed to close table:', err);
+        alert('Could not close table: ' + (err.message || err));
+      }
+    };
 
     window.toggleTableStatus = async function (tableNum, nextStatus) {
       if (sessionStorage.getItem('rasa_owner_auth') !== 'true') {
