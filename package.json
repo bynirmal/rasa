@@ -1,0 +1,10 @@
+{
+  "name": "rasa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rasa by Vivana website",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
