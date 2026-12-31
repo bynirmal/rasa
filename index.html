@@ -477,14 +477,12 @@
           <textarea id="cooking-notes" rows="2" placeholder="e.g., Less spicy for kids, extra raita on the side..." class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory placeholder:text-ivory-dim font-body text-body-md p-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold"></textarea>
         </div>
 
-        <!-- Payment Mode Selector -->
-        <div class="mt-md">
-          <span class="block font-body text-label-sm text-ivory-muted mb-xs">Payment Mode</span>
-          <div id="payment-mode-group" class="grid grid-cols-2 gap-sm">
-            <button type="button" data-payment="UPI / Google Pay" class="pay-mode-btn px-sm py-sm rounded-DEFAULT border border-royal-gold bg-surface-elevated text-royal-gold font-body text-label-sm text-center">UPI / Google Pay</button>
-            <button type="button" data-payment="Card" class="pay-mode-btn px-sm py-sm rounded-DEFAULT border border-outline bg-obsidian text-ivory-muted font-body text-label-sm text-center hover:border-gold-hairline">Credit / Debit Card</button>
-            <button type="button" data-payment="Pay at Counter" class="pay-mode-btn col-span-2 px-sm py-sm rounded-DEFAULT border border-outline bg-obsidian text-ivory-muted font-body text-label-sm text-center hover:border-gold-hairline">Pay at Counter</button>
-          </div>
+        <!-- Payment Note (collected by waiter) -->
+        <div class="mt-md p-sm rounded-DEFAULT bg-obsidian border border-gold-hairline flex items-start gap-sm">
+          <span class="material-symbols-outlined text-royal-gold text-title-md shrink-0 mt-0.5" aria-hidden="true">concierge</span>
+          <p class="font-body text-label-sm text-ivory-muted">
+            <span class="text-warm-ivory font-semibold">No online payment needed.</span> Our waiter will collect your payment at the table (UPI / Google Pay, Card, or Cash).
+          </p>
         </div>
       </div>
 
@@ -652,7 +650,7 @@
     let activeCategory = 'All';
     let vegOnly = false;
     let searchQuery = '';
-    let selectedPayment = 'UPI / Google Pay';
+    let selectedPayment = 'Collect by Waiter';
     let cart = {};
 
     function loadCartForTable(t) {
@@ -971,19 +969,6 @@
     document.getElementById('open-cart-btn').addEventListener('click', () => cartDrawer.showModal());
     document.getElementById('hero-order-btn').addEventListener('click', () => cartDrawer.showModal());
     document.getElementById('close-cart-btn').addEventListener('click', () => cartDrawer.close());
-
-    document.querySelectorAll('.pay-mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedPayment = btn.dataset.payment;
-        document.querySelectorAll('.pay-mode-btn').forEach(b => {
-          const active = b === btn;
-          const spanClass = b.dataset.payment === 'Pay at Counter' ? 'col-span-2 ' : '';
-          b.className = active
-            ? `${spanClass}pay-mode-btn px-sm py-sm rounded-DEFAULT border border-royal-gold bg-surface-elevated text-royal-gold font-body text-label-sm text-center`
-            : `${spanClass}pay-mode-btn px-sm py-sm rounded-DEFAULT border border-outline bg-obsidian text-ivory-muted font-body text-label-sm text-center hover:border-gold-hairline`;
-        });
-      });
-    });
 
     // Place Order -> Supabase + localStorage
     document.getElementById('place-order-btn').addEventListener('click', async () => {

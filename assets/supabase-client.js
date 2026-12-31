@@ -100,7 +100,7 @@
       table_number: Number(payload.tableNumber),
       items: payload.items,
       note: payload.note || 'Standard spice level',
-      payment_mode: payload.paymentMode || 'UPI / Google Pay',
+      payment_mode: payload.paymentMode || 'Collect by Waiter',
       subtotal: Math.round(payload.subtotal),
       gst: Math.round(payload.gst),
       total_amount: Math.round(payload.totalAmount),
