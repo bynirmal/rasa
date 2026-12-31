@@ -4,7 +4,7 @@
   "private": true,
   "description": "Rasa by Vivana website",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js"
+    "dev": "node scripts/dev-server.js",
+    "start": "node scripts/dev-server.js"
   }
 }
