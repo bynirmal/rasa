@@ -1,0 +1,8 @@
+# Local temporary files
+_stitch_extract/
+node_modules/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db

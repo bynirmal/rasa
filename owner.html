@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasa by Vivana — Owner Live Display &amp; Table QR Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'obsidian': '#121212',
+            'on-obsidian': '#F8F5F0',
+            'charcoal': '#181818',
+            'on-charcoal': '#F8F5F0',
+            'surface-elevated': '#22201E',
+            'on-surface-elevated': '#F8F5F0',
+            'royal-gold': '#D4AF37',
+            'on-royal-gold': '#241A00',
+            'gold-bright': '#E9C349',
+            'gold-muted': '#BEAA74',
+            'gold-hairline': '#544519',
+            'warm-ivory': '#F8F5F0',
+            'ivory-muted': '#C8C6C2',
+            'ivory-dim': '#92918C',
+            'outline': '#474646',
+            'veg': '#2E7D32',
+            'nonveg': '#C62828',
+            'status-pending': '#E9C349',
+            'on-status-pending': '#241A00',
+            'status-preparing': '#8FA8F7',
+            'on-status-preparing': '#00174B',
+            'status-served': '#38873A',
+            'on-status-served': '#070707',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+            '3xl': '64px',
+          },
+          fontFamily: {
+            'headline': ['"Playfair Display"', 'serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .qr-svg-wrap svg { width: 120px; height: 120px; display: block; }
+    @media print {
+      header, .no-print, #panel-queue, #panel-reservations, #kpi-section { display: none !important; }
+      #panel-qr { display: flex !important; }
+      body { background: #ffffff !important; color: #121212 !important; }
+      .qr-card { break-inside: avoid; border: 1px solid #D4AF37 !important; background: #ffffff !important; color: #121212 !important; }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-on-obsidian font-body antialiased">
+
+  <!-- Owner Auth Gate Overlay (shown when not signed in) -->
+  <div id="auth-gate" hidden class="fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-md">
+    <div class="rounded-xl bg-charcoal border border-gold-hairline p-xl max-w-md w-full flex flex-col gap-lg">
+      <div>
+        <span class="font-body text-label-sm text-royal-gold uppercase tracking-widest">Rasa by Vivana • Vizianagaram</span>
+        <h1 class="font-headline text-headline-md text-warm-ivory mt-xs">Owner Dashboard Login</h1>
+        <p class="font-body text-body-md text-ivory-muted mt-xs">Sign in to manage live kitchen orders, table QR codes, and reservations.</p>
+      </div>
+      <form id="gate-login-form" class="flex flex-col gap-md">
+        <div>
+          <label for="gate-user" class="block text-label-sm text-ivory-muted mb-xs">Username</label>
+          <input id="gate-user" type="text" placeholder="admin" required class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+        </div>
+        <div>
+          <label for="gate-pass" class="block text-label-sm text-ivory-muted mb-xs">Password</label>
+          <input id="gate-pass" type="password" placeholder="rasa123" required class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+        </div>
+        <p id="gate-error" hidden class="text-label-sm text-nonveg bg-nonveg/10 border border-nonveg/40 rounded-DEFAULT px-sm py-xs">Invalid credentials. Use admin / rasa123</p>
+        <div class="rounded-DEFAULT bg-obsidian border border-outline px-sm py-xs text-label-sm text-ivory-dim">
+          Demo login: <span class="font-mono text-royal-gold">admin</span> / <span class="font-mono text-royal-gold">rasa123</span>
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors">
+          <span class="material-symbols-outlined text-title-md">login</span>
+          <span>Sign In to Live Display</span>
+        </button>
+        <a href="index.html" class="text-center text-label-sm text-ivory-muted hover:text-royal-gold">← Back to Customer Storefront</a>
+      </form>
+    </div>
+  </div>
+
+  <div id="dashboard-shell" class="min-h-screen flex flex-col">
+
+    <!-- Owner Top Bar -->
+    <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-gold-hairline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl min-h-20 py-sm flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+        <div class="flex flex-wrap items-center gap-sm md:gap-lg">
+          <a href="index.html" class="flex flex-col">
+            <span class="font-headline text-headline-md text-warm-ivory">Rasa by Vivana</span>
+            <span class="font-body text-label-sm text-royal-gold">Owner Live Display • Vizianagaram</span>
+          </a>
+
+          <div id="realtime-status-pill" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-charcoal border border-gold-hairline">
+            <span id="realtime-dot" class="w-2 h-2 rounded-full bg-veg animate-pulse"></span>
+            <span id="realtime-label" class="font-body text-label-sm text-warm-ivory">Kitchen Live • Connecting...</span>
+          </div>
+        </div>
+
+        <!-- View Tabs -->
+        <div class="max-w-full overflow-x-auto">
+          <div role="tablist" aria-label="Owner dashboard views" class="inline-flex items-center gap-xs p-xs rounded-full bg-charcoal border border-gold-hairline">
+            <button role="tab" id="tab-queue" aria-selected="true" aria-controls="panel-queue" class="inline-flex items-center gap-sm px-md md:px-lg py-sm rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span>Live Order Queue</span>
+            </button>
+            <button role="tab" id="tab-qr" aria-selected="false" aria-controls="panel-qr" class="inline-flex items-center gap-sm px-md md:px-lg py-sm rounded-full text-ivory-muted hover:text-warm-ivory font-body text-label-lg transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span>Table QR Codes (1–12)</span>
+            </button>
+            <button role="tab" id="tab-reservations" aria-selected="false" aria-controls="panel-reservations" class="inline-flex items-center gap-sm px-md md:px-lg py-sm rounded-full text-ivory-muted hover:text-warm-ivory font-body text-label-lg transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_seat</span>
+              <span>Reservations</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <a href="index.html" class="inline-flex items-center gap-sm px-md py-sm rounded-full border border-royal-gold text-royal-gold hover:bg-surface-elevated font-body text-label-lg transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span class="hidden sm:inline">Storefront</span>
+          </a>
+          <button id="logout-btn" type="button" title="Sign out" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline text-ivory-muted hover:text-royal-gold hover:border-royal-gold transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl flex flex-col gap-xl">
+
+      <!-- Top KPI Row -->
+      <section id="kpi-section" aria-label="Key performance metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+        <article class="rounded-lg bg-charcoal border border-gold-hairline p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-ivory-muted uppercase">Live Orders</span>
+            <span class="material-symbols-outlined text-royal-gold" aria-hidden="true">skillet</span>
+          </div>
+          <p id="kpi-live-orders" class="font-headline text-headline-lg text-warm-ivory tabular-nums">0</p>
+          <span id="kpi-live-breakdown" class="font-body text-label-sm text-gold-muted">0 Pending • 0 Preparing</span>
+        </article>
+
+        <article class="rounded-lg bg-charcoal border border-gold-hairline p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-ivory-muted uppercase">Today's Revenue</span>
+            <span class="material-symbols-outlined text-royal-gold" aria-hidden="true">payments</span>
+          </div>
+          <p id="kpi-revenue" class="font-headline text-headline-lg text-royal-gold tabular-nums">₹0</p>
+          <span class="font-body text-label-sm text-gold-muted">Includes 5% GST • UPI &amp; Cards</span>
+        </article>
+
+        <article class="rounded-lg bg-charcoal border border-gold-hairline p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-ivory-muted uppercase">Active Tables</span>
+            <span class="material-symbols-outlined text-royal-gold" aria-hidden="true">table_restaurant</span>
+          </div>
+          <p id="kpi-active-tables" class="font-headline text-headline-lg text-warm-ivory tabular-nums">0 / 12</p>
+          <span class="font-body text-label-sm text-gold-muted">Tables T1–T12 QR Enabled</span>
+        </article>
+
+        <article class="rounded-lg bg-charcoal border border-gold-hairline p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-ivory-muted uppercase">Completed Orders</span>
+            <span class="material-symbols-outlined text-veg" aria-hidden="true">task_alt</span>
+          </div>
+          <p id="kpi-completed" class="font-headline text-headline-lg text-warm-ivory tabular-nums">0</p>
+          <span class="font-body text-label-sm text-gold-muted">Synced with Supabase Realtime</span>
+        </article>
+      </section>
+
+      <!-- TAB 1: Live Kitchen / Order Queue Grid -->
+      <section id="panel-queue" role="tabpanel" aria-labelledby="tab-queue" class="flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-warm-ivory">Live Kitchen &amp; Table Order Queue</h1>
+            <p class="font-body text-body-md text-ivory-muted">Tap status buttons to advance orders from Pending → Preparing → Served. Orders placed at any table appear here automatically.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <select id="status-filter" class="rounded-full bg-charcoal border border-gold-hairline text-warm-ivory px-md py-xs text-label-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+              <option value="ALL">All Orders</option>
+              <option value="ACTIVE">Active (Pending &amp; Preparing)</option>
+              <option value="Pending">Pending Only</option>
+              <option value="Preparing">Preparing Only</option>
+              <option value="Served">Served Only</option>
+            </select>
+            <button id="refresh-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-elevated border border-gold-hairline text-royal-gold hover:border-royal-gold text-label-sm">
+              <span class="material-symbols-outlined text-body-md">refresh</span> Refresh
+            </button>
+          </div>
+        </div>
+
+        <div id="orders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch"></div>
+      </section>
+
+      <!-- TAB 2: Table QR Sheet (4x3 Grid of Scannable Table-Tent Cards T1-T12) -->
+      <section id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden class="flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-md no-print">
+          <div>
+            <h1 class="font-headline text-headline-md text-warm-ivory">Table QR Tent Sheet (Tables 1–12)</h1>
+            <p class="font-body text-body-md text-ivory-muted">Scannable QR codes linking directly to <code class="font-mono text-royal-gold">?table=1</code> through <code class="font-mono text-royal-gold">?table=12</code> with live Free / Occupied status.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span id="qr-toast" hidden class="px-md py-sm rounded-full bg-surface-elevated border border-royal-gold text-royal-gold font-body text-label-sm"></span>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright">
+              <span class="material-symbols-outlined text-title-md">print</span> Print All 12 Cards
+            </button>
+          </div>
+        </div>
+
+        <div id="qr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch"></div>
+      </section>
+
+      <!-- TAB 3: Family & Group Table Reservations -->
+      <section id="panel-reservations" role="tabpanel" aria-labelledby="tab-reservations" hidden class="flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-warm-ivory">Table Reservations &amp; Private Family Dining</h1>
+            <p class="font-body text-body-md text-ivory-muted">Upcoming group and family table bookings at Lower Tankbund Rd, Vizianagaram.</p>
+          </div>
+        </div>
+
+        <div id="reservations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/supabase-client.js"></script>
+  <script>
+    let orders = [];
+    let tables = [];
+    let reservations = [];
+    let statusFilter = 'ALL';
+
+    function checkAuth() {
+      const authed = sessionStorage.getItem('rasa_owner_auth') === 'true';
+      document.getElementById('auth-gate').hidden = authed;
+      return authed;
+    }
+
+    document.getElementById('gate-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('gate-user').value.trim();
+      const p = document.getElementById('gate-pass').value;
+      if (u === window.RASA_CONFIG.DEMO_OWNER.user && p === window.RASA_CONFIG.DEMO_OWNER.pass) {
+        sessionStorage.setItem('rasa_owner_auth', 'true');
+        document.getElementById('auth-gate').hidden = true;
+        loadAllData();
+      } else {
+        document.getElementById('gate-error').hidden = false;
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      sessionStorage.removeItem('rasa_owner_auth');
+      window.location.href = 'index.html';
+    });
+
+    function statusBadgeClass(status) {
+      if (status === 'Pending') return 'bg-status-pending text-on-status-pending';
+      if (status === 'Preparing') return 'bg-status-preparing text-on-status-preparing';
+      return 'bg-status-served text-on-status-served';
+    }
+
+    function updateKPIs() {
+      const pending = orders.filter(o => o.status === 'Pending').length;
+      const preparing = orders.filter(o => o.status === 'Preparing').length;
+      const served = orders.filter(o => o.status === 'Served').length;
+      const revenue = orders.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+      const occupiedTables = tables.filter(t => t.status === 'Occupied').length;
+
+      document.getElementById('kpi-live-orders').textContent = pending + preparing;
+      document.getElementById('kpi-live-breakdown').textContent = `${pending} Pending • ${preparing} Preparing`;
+      document.getElementById('kpi-revenue').textContent = RasaDB.formatINR(revenue);
+      document.getElementById('kpi-active-tables').textContent = `${occupiedTables} / 12`;
+      document.getElementById('kpi-completed').textContent = served;
+    }
+
+    function formatOrderItems(items) {
+      if (!Array.isArray(items)) return [];
+      return items.map(i => typeof i === 'string' ? i : `${i.qty || 1}× ${i.name}`);
+    }
+
+    function renderOrders() {
+      const grid = document.getElementById('orders-grid');
+      updateKPIs();
+
+      const filtered = orders.filter(o => {
+        if (statusFilter === 'ALL') return true;
+        if (statusFilter === 'ACTIVE') return o.status !== 'Served';
+        return o.status === statusFilter;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-lg bg-charcoal border border-gold-hairline p-2xl text-center text-ivory-muted">No orders match this filter yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((order) => {
+        const itemsHtml = formatOrderItems(order.items).map(line => `<li class="font-body text-body-md text-warm-ivory">${line}</li>`).join('');
+        const oid = String(order.id || order.order_code);
+        return `
+          <article class="rounded-lg bg-charcoal border border-gold-hairline p-lg flex flex-col justify-between gap-md hover:border-royal-gold transition-colors">
+            <div class="flex flex-col gap-sm">
+              <header class="flex items-center justify-between gap-sm pb-sm border-b border-outline">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-xs rounded-DEFAULT bg-surface-elevated border border-royal-gold font-body text-title-lg text-royal-gold tabular-nums">T${order.table_number}</span>
+                  <div class="flex flex-col">
+                    <span class="font-mono text-mono-sm text-ivory-muted">${order.order_code}</span>
+                    <span class="font-body text-label-sm text-ivory-dim tabular-nums">${RasaDB.formatRelativeTime(order.created_at)}</span>
+                  </div>
+                </div>
+                <span class="px-sm py-xs rounded-full font-body text-label-sm font-semibold ${statusBadgeClass(order.status)}">${order.status}</span>
+              </header>
+
+              <ul class="flex flex-col gap-xs py-xs">
+                ${itemsHtml}
+              </ul>
+
+              <div class="p-sm rounded-DEFAULT bg-obsidian border border-outline">
+                <p class="font-body text-label-sm text-ivory-muted">Note: ${order.note || 'Standard spice level'}</p>
+              </div>
+            </div>
+
+            <footer class="pt-sm border-t border-outline flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm text-gold-muted">${order.payment_mode}</span>
+                <span class="font-body text-title-md text-warm-ivory tabular-nums font-semibold">${RasaDB.formatINR(order.total_amount)}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-xs">
+                <button type="button" onclick="handleOrderStatus('${oid}', 'Pending', ${order.table_number})" class="py-xs rounded-DEFAULT font-body text-label-sm border transition-colors ${order.status === 'Pending' ? 'bg-status-pending text-on-status-pending border-status-pending font-semibold' : 'bg-obsidian text-ivory-muted border-outline hover:border-gold-hairline'}">Pending</button>
+                <button type="button" onclick="handleOrderStatus('${oid}', 'Preparing', ${order.table_number})" class="py-xs rounded-DEFAULT font-body text-label-sm border transition-colors ${order.status === 'Preparing' ? 'bg-status-preparing text-on-status-preparing border-status-preparing font-semibold' : 'bg-obsidian text-ivory-muted border-outline hover:border-gold-hairline'}">Preparing</button>
+                <button type="button" onclick="handleOrderStatus('${oid}', 'Served', ${order.table_number})" class="py-xs rounded-DEFAULT font-body text-label-sm border transition-colors ${order.status === 'Served' ? 'bg-status-served text-on-status-served border-status-served font-semibold' : 'bg-obsidian text-ivory-muted border-outline hover:border-gold-hairline'}">Served</button>
+              </div>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.handleOrderStatus = async function (orderId, nextStatus, tableNumber) {
+      const target = orders.find(o => String(o.id || o.order_code) === orderId);
+      if (target) target.status = nextStatus;
+      renderOrders();
+      try {
+        await RasaDB.updateOrderStatus(orderId, nextStatus, tableNumber);
+        tables = await RasaDB.fetchTables();
+        updateKPIs();
+        renderQrGrid();
+      } catch (err) {
+        console.error('Failed to update status:', err);
+      }
+    };
+
+    function getTableUrl(tableNum) {
+      const base = window.location.href.replace(/owner\.html.*$/i, 'index.html');
+      const url = new URL(base);
+      url.searchParams.set('table', String(tableNum));
+      return url.toString();
+    }
+
+    function generateQrSvg(text) {
+      if (typeof window.qrcode !== 'function') {
+        return `<div class="w-[120px] h-[120px] flex items-center justify-center text-obsidian text-xs font-mono">QR</div>`;
+      }
+      const qr = window.qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      return qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+    }
+
+    function renderQrGrid() {
+      const grid = document.getElementById('qr-grid');
+      const list = tables.length ? tables : Array.from({ length: 12 }, (_, i) => ({
+        table_number: i + 1, label: `T${i + 1}`, seats: 4, zone: 'Main Dining Hall', status: 'Free'
+      }));
+
+      grid.innerHTML = list.map(t => {
+        const occ = t.status === 'Occupied';
+        const url = getTableUrl(t.table_number);
+        return `
+          <article class="qr-card rounded-lg bg-charcoal border ${occ ? 'border-status-pending' : 'border-gold-hairline'} p-lg flex flex-col items-center text-center gap-md">
+            <div class="w-full flex items-center justify-between gap-xs">
+              <span class="font-body text-label-sm text-ivory-dim">${t.zone}</span>
+              <button type="button" onclick="toggleTableStatus(${t.table_number}, '${occ ? 'Free' : 'Occupied'}')" title="Click to toggle Free/Occupied" class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${occ ? 'bg-status-pending text-on-status-pending' : 'bg-veg text-white'}">${t.status}</button>
+            </div>
+
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-warm-ivory">Rasa by Vivana</span>
+              <span class="font-body text-label-sm text-royal-gold uppercase tracking-widest">Table ${t.table_number} • ${t.seats} Seats</span>
+            </div>
+
+            <div class="p-sm rounded-md bg-warm-ivory border-2 border-royal-gold qr-svg-wrap">
+              ${generateQrSvg(url)}
+            </div>
+
+            <p class="font-mono text-[11px] text-ivory-dim break-all">?table=${t.table_number}</p>
+
+            <div class="w-full grid grid-cols-2 gap-xs pt-xs border-t border-outline no-print">
+              <button type="button" onclick="copyTableLink('${url}', ${t.table_number})" class="inline-flex items-center justify-center gap-xs py-xs rounded-DEFAULT border border-gold-hairline text-warm-ivory hover:border-royal-gold font-body text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span> Copy
+              </button>
+              <a href="index.html?table=${t.table_number}" target="_blank" class="inline-flex items-center justify-center gap-xs py-xs rounded-DEFAULT border border-royal-gold text-royal-gold hover:bg-royal-gold hover:text-on-royal-gold font-body text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span> Open
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.toggleTableStatus = async function (tableNum, nextStatus) {
+      const target = tables.find(t => t.table_number === tableNum);
+      if (target) target.status = nextStatus;
+      updateKPIs();
+      renderQrGrid();
+      try {
+        await RasaDB.setTableStatus(tableNum, nextStatus);
+        notifyQrAction(`Table ${tableNum} marked as ${nextStatus}`);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    window.copyTableLink = function (url, tableNum) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      notifyQrAction(`Copied Table ${tableNum} QR link!`);
+    };
+
+    function notifyQrAction(msg) {
+      const toast = document.getElementById('qr-toast');
+      toast.textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+
+    function renderReservations() {
+      const grid = document.getElementById('reservations-grid');
+      if (reservations.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-lg bg-charcoal border border-gold-hairline p-2xl text-center text-ivory-muted">No table reservations yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = reservations.map((r) => {
+        const rid = String(r.id || r.res_code);
+        const badgeCls = r.status === 'Seated'
+          ? 'bg-status-served text-on-status-served'
+          : (r.status === 'Cancelled' ? 'bg-nonveg text-white' : 'bg-status-pending text-on-status-pending');
+        return `
+          <article class="rounded-lg bg-charcoal border border-gold-hairline p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <header class="flex items-center justify-between gap-sm pb-sm border-b border-outline">
+                <div>
+                  <h3 class="font-body text-title-lg text-warm-ivory">${r.guest_name}</h3>
+                  <span class="font-mono text-mono-sm text-ivory-dim">${r.res_code} • ${r.phone}</span>
+                </div>
+                <span class="px-sm py-xs rounded-full font-body text-label-sm font-semibold ${badgeCls}">${r.status}</span>
+              </header>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-DEFAULT bg-surface-elevated border border-gold-hairline font-body text-label-sm text-royal-gold">${r.party_size}</span>
+                <span class="px-sm py-xs rounded-DEFAULT bg-obsidian border border-outline font-body text-label-sm text-warm-ivory">${r.seating}</span>
+              </div>
+              <p class="font-body text-body-md text-ivory-muted">${r.time_slot}</p>
+              <p class="font-body text-label-sm text-gold-muted">${r.occasion}</p>
+            </div>
+            <footer class="pt-sm border-t border-outline grid grid-cols-3 gap-xs">
+              <button type="button" onclick="handleResStatus('${rid}', 'Confirmed')" class="py-xs rounded-DEFAULT font-body text-label-sm border ${r.status === 'Confirmed' ? 'bg-status-pending text-on-status-pending border-status-pending font-semibold' : 'bg-obsidian text-ivory-muted border-outline'}">Confirmed</button>
+              <button type="button" onclick="handleResStatus('${rid}', 'Seated')" class="py-xs rounded-DEFAULT font-body text-label-sm border ${r.status === 'Seated' ? 'bg-status-served text-on-status-served border-status-served font-semibold' : 'bg-obsidian text-ivory-muted border-outline'}">Seated</button>
+              <button type="button" onclick="handleResStatus('${rid}', 'Cancelled')" class="py-xs rounded-DEFAULT font-body text-label-sm border ${r.status === 'Cancelled' ? 'bg-nonveg text-white border-nonveg font-semibold' : 'bg-obsidian text-ivory-muted border-outline'}">Cancel</button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.handleResStatus = async function (resId, nextStatus) {
+      const target = reservations.find(r => String(r.id || r.res_code) === resId);
+      if (target) target.status = nextStatus;
+      renderReservations();
+      try {
+        await RasaDB.updateReservationStatus(resId, nextStatus);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // Tab switching
+    const tabQueue = document.getElementById('tab-queue');
+    const tabQr = document.getElementById('tab-qr');
+    const tabRes = document.getElementById('tab-reservations');
+    const panelQueue = document.getElementById('panel-queue');
+    const panelQr = document.getElementById('panel-qr');
+    const panelRes = document.getElementById('panel-reservations');
+
+    function switchOwnerTab(target) {
+      const activeCls = 'inline-flex items-center gap-sm px-md md:px-lg py-sm rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg transition-colors whitespace-nowrap';
+      const idleCls = 'inline-flex items-center gap-sm px-md md:px-lg py-sm rounded-full text-ivory-muted hover:text-warm-ivory font-body text-label-lg transition-colors whitespace-nowrap';
+      tabQueue.setAttribute('aria-selected', String(target === 'queue'));
+      tabQr.setAttribute('aria-selected', String(target === 'qr'));
+      tabRes.setAttribute('aria-selected', String(target === 'reservations'));
+      tabQueue.className = target === 'queue' ? activeCls : idleCls;
+      tabQr.className = target === 'qr' ? activeCls : idleCls;
+      tabRes.className = target === 'reservations' ? activeCls : idleCls;
+      panelQueue.hidden = target !== 'queue';
+      panelQr.hidden = target !== 'qr';
+      panelRes.hidden = target !== 'reservations';
+    }
+
+    tabQueue.addEventListener('click', () => switchOwnerTab('queue'));
+    tabQr.addEventListener('click', () => switchOwnerTab('qr'));
+    tabRes.addEventListener('click', () => switchOwnerTab('reservations'));
+
+    document.getElementById('status-filter').addEventListener('change', (e) => {
+      statusFilter = e.target.value;
+      renderOrders();
+    });
+    document.getElementById('refresh-btn').addEventListener('click', () => loadAllData());
+
+    async function loadAllData() {
+      try {
+        const [ordData, tblData, resData] = await Promise.all([
+          RasaDB.fetchOrders(),
+          RasaDB.fetchTables(),
+          RasaDB.fetchReservations()
+        ]);
+        orders = ordData;
+        tables = tblData;
+        reservations = resData;
+        renderOrders();
+        renderQrGrid();
+        renderReservations();
+      } catch (err) {
+        console.error('Supabase load error:', err);
+        document.getElementById('realtime-label').textContent = 'Sync Error';
+        document.getElementById('realtime-dot').className = 'w-2 h-2 rounded-full bg-nonveg';
+      }
+    }
+
+    // Cross-tab localStorage listener (instant same-browser sync)
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'rasa_live_orders' || e.key === 'rasa_reservations') {
+        loadAllData();
+      }
+    });
+
+    // Supabase Realtime subscription
+    function startRealtime() {
+      RasaDB.subscribeRealtime({
+        onOrders: () => loadAllData(),
+        onReservations: () => loadAllData(),
+        onTables: () => loadAllData(),
+        onStatus: (status) => {
+          const label = document.getElementById('realtime-label');
+          const dot = document.getElementById('realtime-dot');
+          if (status === 'SUBSCRIBED') {
+            label.textContent = 'Kitchen Live • Supabase Synced';
+            dot.className = 'w-2 h-2 rounded-full bg-veg animate-pulse';
+          } else {
+            label.textContent = `Kitchen Live • ${status}`;
+            dot.className = 'w-2 h-2 rounded-full bg-status-pending';
+          }
+        }
+      });
+    }
+
+    if (checkAuth()) {
+      loadAllData();
+    }
+    startRealtime();
+  </script>
+</body>
+</html>

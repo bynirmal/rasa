@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasa by Vivana — Vizianagaram | Fine Dining &amp; Table Ordering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'obsidian': '#121212',
+            'on-obsidian': '#F8F5F0',
+            'charcoal': '#181818',
+            'on-charcoal': '#F8F5F0',
+            'surface-elevated': '#22201E',
+            'on-surface-elevated': '#F8F5F0',
+            'surface-glass': '#1C1B1B',
+            'on-surface-glass': '#E5E2DD',
+            'royal-gold': '#D4AF37',
+            'on-royal-gold': '#241A00',
+            'gold-bright': '#E9C349',
+            'gold-muted': '#BEAA74',
+            'gold-hairline': '#544519',
+            'warm-ivory': '#F8F5F0',
+            'ivory-muted': '#C8C6C2',
+            'ivory-dim': '#92918C',
+            'outline': '#474646',
+            'veg': '#2E7D32',
+            'on-veg': '#FFFFFF',
+            'veg-tint': '#1B6D24',
+            'nonveg': '#C62828',
+            'on-nonveg': '#FFFFFF',
+            'nonveg-tint': '#93000E',
+            'status-pending': '#E9C349',
+            'on-status-pending': '#241A00',
+            'status-preparing': '#8FA8F7',
+            'on-status-preparing': '#00174B',
+            'status-served': '#38873A',
+            'on-status-served': '#070707',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+            '3xl': '64px',
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '260ms',
+            'surface-exit': '180ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    dialog::backdrop {
+      background: rgba(18, 18, 18, 0.82);
+      backdrop-filter: blur(6px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #121212; }
+    ::-webkit-scrollbar-thumb { background: #544519; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    /* Remove native search clear icon so custom x button shines */
+    input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  </style>
+</head>
+<body class="bg-obsidian text-on-obsidian font-body antialiased selection:bg-royal-gold selection:text-on-royal-gold">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-gold-hairline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl min-h-20 py-sm flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+        <!-- Left: Logo + Subtitle -->
+        <a href="#home" class="flex flex-col shrink-0 group">
+          <span class="font-headline text-headline-md text-warm-ivory tracking-tight group-hover:text-gold-bright transition-colors">Rasa by Vivana</span>
+          <span class="font-body text-label-sm text-royal-gold uppercase tracking-widest">Vizianagaram</span>
+        </a>
+
+        <!-- Center: Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+          <a href="#home" class="font-body text-label-lg text-warm-ivory hover:text-royal-gold transition-colors duration-state-change">Home</a>
+          <a href="#menu" class="font-body text-label-lg text-ivory-muted hover:text-royal-gold transition-colors duration-state-change">Menu</a>
+          <a href="#highlights" class="font-body text-label-lg text-ivory-muted hover:text-royal-gold transition-colors duration-state-change">Highlights</a>
+          <a href="#contact" class="font-body text-label-lg text-ivory-muted hover:text-royal-gold transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <!-- Right: Active Table Badge + Cart + Owner Login -->
+        <div class="flex items-center gap-sm md:gap-md">
+          <button id="open-table-selector-btn" type="button" title="Switch active table" class="inline-flex items-center gap-sm px-md py-xs h-11 rounded-full bg-charcoal border border-gold-hairline hover:border-royal-gold transition-colors duration-state-change">
+            <span id="nav-table-dot" class="w-2 h-2 rounded-full bg-veg"></span>
+            <span id="nav-table-label" class="font-body text-label-sm text-warm-ivory whitespace-nowrap font-semibold">Table 1</span>
+            <span class="material-symbols-outlined text-body-md text-royal-gold" aria-hidden="true">expand_more</span>
+          </button>
+
+          <button id="open-cart-btn" type="button" aria-label="Open order cart" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-elevated border border-gold-hairline text-warm-ivory hover:border-royal-gold hover:text-royal-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" class="absolute -top-1 -right-1 min-w-5 h-5 px-xs rounded-full bg-royal-gold text-on-royal-gold font-body text-label-sm font-bold flex items-center justify-center tabular-nums">0</span>
+          </button>
+
+          <button id="open-owner-login-btn" type="button" class="inline-flex items-center justify-center gap-sm h-11 px-md md:px-lg rounded-full border border-royal-gold text-royal-gold bg-transparent font-body text-label-lg hover:bg-royal-gold hover:text-on-royal-gold transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span class="hidden sm:inline">Owner Login</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section id="home" class="relative overflow-hidden border-b border-gold-hairline">
+        <div class="absolute inset-0">
+          <img src="images/image_1.png" alt="Rasa by Vivana luxury family dining table with steaming royal biryani and tandoori platter" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/45"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/50"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-md md:px-xl py-2xl md:py-3xl">
+          <div class="max-w-2xl flex flex-col gap-lg">
+            <!-- Rating Pill -->
+            <div class="inline-flex items-center gap-sm self-start px-md py-xs rounded-full bg-charcoal/90 backdrop-blur-md border border-gold-hairline">
+              <span class="material-symbols-outlined text-royal-gold text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              <span class="font-body text-label-lg text-royal-gold tabular-nums">4.6</span>
+              <span class="font-body text-label-sm text-ivory-muted tabular-nums">(156 Reviews) • ₹400–600 per person</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-warm-ivory text-balance">
+              Authentic Flavors, Modern Elegance
+            </h1>
+
+            <p class="font-body text-body-lg text-ivory-muted text-pretty">
+              Lower Tankbund Road, opposite LIC Building, Balaji Nagar, Vizianagaram, Andhra Pradesh • Opened Dec 2026 (Originally loved in Visakhapatnam)
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <button id="hero-order-btn" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+                <span id="hero-order-btn-text">Order from Table 1</span>
+              </button>
+
+              <a href="#menu" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full border border-royal-gold text-royal-gold bg-charcoal/70 backdrop-blur-sm font-body text-label-lg hover:bg-surface-elevated transition-colors duration-state-change">
+                <span>View Digital Menu</span>
+              </a>
+            </div>
+
+            <!-- Service Badges Row -->
+            <div class="flex flex-wrap items-center gap-sm pt-md">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-charcoal/85 border border-outline text-ivory-muted text-label-sm">
+                <span class="material-symbols-outlined text-royal-gold text-body-md" aria-hidden="true">dining</span> Dine-In
+              </span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-charcoal/85 border border-outline text-ivory-muted text-label-sm">
+                <span class="material-symbols-outlined text-royal-gold text-body-md" aria-hidden="true">takeout_dining</span> Takeout
+              </span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-charcoal/85 border border-outline text-ivory-muted text-label-sm">
+                <span class="material-symbols-outlined text-royal-gold text-body-md" aria-hidden="true">directions_car</span> Drive-Through
+              </span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-charcoal/85 border border-outline text-ivory-muted text-label-sm">
+                <span class="material-symbols-outlined text-royal-gold text-body-md" aria-hidden="true">delivery_dining</span> Contactless Delivery
+              </span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-charcoal/85 border border-outline text-ivory-muted text-label-sm">
+                <span class="material-symbols-outlined text-royal-gold text-body-md" aria-hidden="true">qr_code_scanner</span> UPI / GPay &amp; Cards
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Culinary Highlights Strip -->
+      <section id="highlights" class="bg-charcoal border-b border-gold-hairline">
+        <div class="max-w-7xl mx-auto px-md md:px-xl py-2xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+            <div>
+              <span class="font-body text-label-sm text-royal-gold uppercase tracking-widest">Chef's Signature Selection</span>
+              <h2 id="highlights-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-ivory mt-xs">House Favorites at Table 1</h2>
+            </div>
+            <p class="font-body text-body-md text-ivory-muted max-w-md">
+              Prepared fresh to order in our Vizianagaram kitchen and brought straight to your table.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <article class="rounded-lg bg-surface-elevated border border-gold-hairline overflow-hidden flex flex-col hover:border-royal-gold transition-colors">
+              <img src="images/image_2.png" alt="Nizami Mutton Pulao" class="w-full h-52 object-cover">
+              <div class="p-lg flex-1 flex flex-col justify-between gap-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-sm mb-xs">
+                    <span class="font-body text-label-sm text-royal-gold">Signature Dum</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-sm border border-nonveg"><span class="w-2 h-2 rounded-full bg-nonveg"></span></span>
+                  </div>
+                  <h3 class="font-body text-title-lg text-warm-ivory">Nizami Mutton Pulao</h3>
+                  <p class="font-body text-body-md text-ivory-muted mt-xs">Aged basmati rice slow-steamed with tender bone-in mutton, saffron, and caramelized shallots.</p>
+                </div>
+                <div class="flex items-center justify-between pt-md border-t border-outline">
+                  <span class="font-body text-title-md text-royal-gold tabular-nums">₹420</span>
+                  <button type="button" onclick="addDishById('mutton-pulao')" class="inline-flex items-center gap-xs px-md py-xs rounded-DEFAULT border border-royal-gold text-royal-gold hover:bg-royal-gold hover:text-on-royal-gold transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    <span class="font-body text-label-lg">Add</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-elevated border border-gold-hairline overflow-hidden flex flex-col hover:border-royal-gold transition-colors">
+              <img src="images/image_3.png" alt="Old Delhi Butter Chicken" class="w-full h-52 object-cover">
+              <div class="p-lg flex-1 flex flex-col justify-between gap-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-sm mb-xs">
+                    <span class="font-body text-label-sm text-royal-gold">Family Classic</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-sm border border-nonveg"><span class="w-2 h-2 rounded-full bg-nonveg"></span></span>
+                  </div>
+                  <h3 class="font-body text-title-lg text-warm-ivory">Old Delhi Butter Chicken</h3>
+                  <p class="font-body text-body-md text-ivory-muted mt-xs">Char-roasted tandoori chicken simmered in velvety tomato-fenugreek makhani gravy.</p>
+                </div>
+                <div class="flex items-center justify-between pt-md border-t border-outline">
+                  <span class="font-body text-title-md text-royal-gold tabular-nums">₹360</span>
+                  <button type="button" onclick="addDishById('butter-chicken')" class="inline-flex items-center gap-xs px-md py-xs rounded-DEFAULT border border-royal-gold text-royal-gold hover:bg-royal-gold hover:text-on-royal-gold transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    <span class="font-body text-label-lg">Add</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-elevated border border-gold-hairline overflow-hidden flex flex-col hover:border-royal-gold transition-colors">
+              <img src="images/image_4.png" alt="Charcoal Grilled Chicken Starters" class="w-full h-52 object-cover">
+              <div class="p-lg flex-1 flex flex-col justify-between gap-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-sm mb-xs">
+                    <span class="font-body text-label-sm text-royal-gold">Tandoor Grill</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-sm border border-nonveg"><span class="w-2 h-2 rounded-full bg-nonveg"></span></span>
+                  </div>
+                  <h3 class="font-body text-title-lg text-warm-ivory">Grilled Chicken Starters</h3>
+                  <p class="font-body text-body-md text-ivory-muted mt-xs">Smoky tandoori tikka &amp; malai kebab skewers served sizzling with mint-coriander chutney.</p>
+                </div>
+                <div class="flex items-center justify-between pt-md border-t border-outline">
+                  <span class="font-body text-title-md text-royal-gold tabular-nums">₹340</span>
+                  <button type="button" onclick="addDishById('grilled-chicken')" class="inline-flex items-center gap-xs px-md py-xs rounded-DEFAULT border border-royal-gold text-royal-gold hover:bg-royal-gold hover:text-on-royal-gold transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    <span class="font-body text-label-lg">Add</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Digital Menu Section -->
+      <section id="menu" class="max-w-7xl mx-auto px-md md:px-xl py-2xl md:py-3xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-lg mb-xl">
+          <div>
+            <div class="flex items-center gap-sm">
+              <span class="font-body text-label-sm text-royal-gold uppercase tracking-widest">Table QR Digital Menu</span>
+              <span id="db-sync-pill" class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-charcoal border border-gold-hairline text-[11px] text-ivory-muted">
+                <span class="w-1.5 h-1.5 rounded-full bg-veg"></span> Supabase Live
+              </span>
+            </div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-ivory mt-xs">Curated Multi-Cuisine Menu</h2>
+          </div>
+
+          <!-- Search (with Clear ×), Veg-Only Toggle, and Three-Lines (☰) Categories Pop-Up Button -->
+          <div class="flex flex-wrap items-center gap-sm md:gap-md">
+            <div class="relative flex-1 sm:flex-initial">
+              <span class="material-symbols-outlined text-ivory-dim absolute left-3 top-1/2 -translate-y-1/2 text-title-md" aria-hidden="true">search</span>
+              <input id="menu-search-input" type="search" placeholder="Search biryani, paneer, starters..." aria-label="Search menu dishes" class="w-full sm:w-72 pl-10 pr-10 py-sm h-11 rounded-full bg-charcoal border border-gold-hairline text-warm-ivory placeholder:text-ivory-dim font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+              <button id="clear-search-btn" type="button" hidden aria-label="Clear search" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-elevated text-ivory-muted hover:text-royal-gold flex items-center justify-center text-sm font-bold">×</button>
+            </div>
+
+            <!-- Veg-Only Toggle Switch -->
+            <button id="veg-only-toggle" type="button" role="switch" aria-checked="false" class="inline-flex items-center gap-sm h-11 px-md rounded-full bg-charcoal border border-gold-hairline text-ivory-muted hover:border-royal-gold transition-colors duration-state-change">
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-sm border border-veg"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+              <span class="font-body text-label-lg">Veg Only</span>
+              <span id="veg-switch-track" class="relative inline-flex h-5 w-9 items-center rounded-full bg-outline transition-colors">
+                <span id="veg-switch-thumb" class="inline-block h-3.5 w-3.5 transform rounded-full bg-warm-ivory transition-transform translate-x-1"></span>
+              </span>
+            </button>
+
+            <!-- Three-lines (☰) Categories Pop-Up Button -->
+            <button id="open-categories-modal-btn" type="button" class="inline-flex items-center gap-sm h-11 px-lg rounded-full border border-royal-gold bg-surface-elevated text-royal-gold hover:bg-royal-gold hover:text-on-royal-gold transition-colors duration-state-change font-body text-label-lg whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+              <span>Categories</span>
+              <span id="active-category-pill" class="hidden sm:inline px-2 py-0.5 rounded-full bg-royal-gold/20 text-xs font-semibold">All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filter Banner -->
+        <div class="flex flex-wrap items-center justify-between gap-sm mb-lg pb-md border-b border-outline/60">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="text-label-sm text-ivory-dim">Showing:</span>
+            <span id="showing-category-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-royal-gold text-on-royal-gold text-label-sm font-semibold">All Dishes</span>
+            <span id="showing-count" class="text-label-sm text-gold-muted tabular-nums">Loading menu...</span>
+          </div>
+          <button id="reset-filters-btn" type="button" hidden class="text-label-sm text-royal-gold hover:underline">Reset filters</button>
+        </div>
+
+        <!-- Quick Category Pills -->
+        <div id="category-tablist" role="tablist" aria-label="Menu categories" class="flex items-center gap-sm overflow-x-auto pb-md mb-lg"></div>
+
+        <!-- 3-Column Menu Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch"></div>
+
+        <div id="menu-empty-state" hidden class="rounded-lg bg-charcoal border border-gold-hairline p-2xl text-center">
+          <span class="material-symbols-outlined text-royal-gold text-headline-lg mb-sm" aria-hidden="true">restaurant</span>
+          <p class="font-body text-title-lg text-warm-ivory">No matching dishes found</p>
+          <p class="font-body text-body-md text-ivory-muted mt-xs">Try clearing your search or switching off the Veg Only filter.</p>
+        </div>
+      </section>
+
+      <!-- Private Family Dining & Table Reservations Section -->
+      <section id="reservations" class="bg-charcoal border-t border-gold-hairline">
+        <div class="max-w-7xl mx-auto px-md md:px-xl py-2xl md:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-md">
+            <span class="font-body text-label-sm text-royal-gold uppercase tracking-widest">Group Celebrations &amp; Family Gatherings</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-ivory text-balance">
+              Private Family Dining &amp; Table Reservations
+            </h2>
+            <p class="font-body text-body-lg text-ivory-muted text-pretty">
+              Planning a family dinner, birthday celebration, or group feast in Vizianagaram? Reserve a booth in our main hall or book our 12-seater Private Family Lounge ahead of time.
+            </p>
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <button id="open-reserve-modal-btn" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_seat</span>
+                <span>Reserve a Family Table</span>
+              </button>
+              <span class="font-body text-label-sm text-gold-muted">Instant Supabase confirmation • No booking fee</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <article class="rounded-lg bg-surface-elevated border border-gold-hairline p-lg flex flex-col gap-xs">
+              <span class="material-symbols-outlined text-royal-gold text-headline-md" aria-hidden="true">groups</span>
+              <h3 class="font-body text-title-md text-warm-ivory">Family Lounge</h3>
+              <p class="font-body text-body-md text-ivory-muted">Semi-private seating for 6–14 guests with dedicated service.</p>
+            </article>
+            <article class="rounded-lg bg-surface-elevated border border-gold-hairline p-lg flex flex-col gap-xs">
+              <span class="material-symbols-outlined text-royal-gold text-headline-md" aria-hidden="true">cake</span>
+              <h3 class="font-body text-title-md text-warm-ivory">Custom Platters</h3>
+              <p class="font-body text-body-md text-ivory-muted">Pre-order family biryani handis &amp; dessert trays on arrival.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact & Location Footer -->
+    <footer id="contact" class="bg-charcoal border-t border-gold-hairline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl py-2xl grid grid-cols-1 md:grid-cols-3 gap-xl">
+        <div class="flex flex-col gap-sm">
+          <span class="font-headline text-headline-md text-warm-ivory">Rasa by Vivana</span>
+          <p class="font-body text-body-md text-ivory-muted">
+            Warm family-friendly fine dining in the heart of Vizianagaram. Authentic regional biryanis, tandoor grills, and North Indian classics.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="font-body text-label-lg text-royal-gold">Visit Us</span>
+          <p class="font-body text-body-md text-ivory-muted">
+            Lower Tankbund Road, opposite LIC Building<br>
+            Balaji Nagar, Vizianagaram, AP 535002
+          </p>
+          <p class="font-body text-label-sm text-ivory-dim">Open Daily • 11:30 AM – 11:00 PM</p>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="font-body text-label-lg text-royal-gold">Reservations &amp; Takeout</span>
+          <p class="font-body text-body-md text-warm-ivory tabular-nums">+91 8922 274 890</p>
+          <p class="font-body text-label-sm text-ivory-dim">UPI / Google Pay / Cards • Table QR Ordering Active</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Centered Categories Pop-Up Modal (Triggered by ☰ Categories button) -->
+  <dialog id="categories-modal" aria-labelledby="categories-modal-title" class="rounded-xl bg-charcoal/95 backdrop-blur-md border border-gold-hairline text-warm-ivory p-lg md:p-xl max-w-2xl w-[94vw]">
+    <header class="flex items-start justify-between gap-md pb-md mb-lg border-b border-outline">
+      <div>
+        <h2 id="categories-modal-title" class="font-headline text-headline-md text-warm-ivory">Menu Categories</h2>
+        <p class="font-body text-body-md text-ivory-muted mt-xs">Jump directly to starters, biryanis, curries, breads, or desserts.</p>
+      </div>
+      <button id="close-categories-modal-btn" type="button" aria-label="Close categories modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold-hairline text-ivory-muted hover:text-royal-gold hover:border-royal-gold">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="categories-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-sm max-h-[60vh] overflow-y-auto pr-xs"></div>
+  </dialog>
+
+  <!-- Table Selector Modal -->
+  <dialog id="table-selector-modal" aria-labelledby="table-selector-title" class="rounded-xl bg-charcoal/95 backdrop-blur-md border border-gold-hairline text-warm-ivory p-lg md:p-xl max-w-xl w-[94vw]">
+    <header class="flex items-start justify-between gap-md pb-md mb-lg border-b border-outline">
+      <div>
+        <h2 id="table-selector-title" class="font-headline text-headline-md text-warm-ivory">Select Your Table</h2>
+        <p class="font-body text-body-md text-ivory-muted mt-xs">Each table QR code automatically links via <code class="font-mono text-royal-gold">?table=1..12</code>.</p>
+      </div>
+      <button id="close-table-selector-btn" type="button" aria-label="Close table selector" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold-hairline text-ivory-muted hover:text-royal-gold hover:border-royal-gold">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="table-selector-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-sm"></div>
+  </dialog>
+
+  <!-- Slide-Over Order Cart Drawer -->
+  <dialog id="cart-drawer" aria-labelledby="cart-drawer-title" class="ml-auto mr-0 my-0 h-full max-h-screen w-full max-w-md bg-charcoal border-l border-gold-hairline text-warm-ivory p-0">
+    <div class="min-h-screen flex flex-col justify-between p-lg">
+      <div>
+        <header class="flex items-center justify-between pb-md border-b border-outline">
+          <div>
+            <h2 id="cart-drawer-title" class="font-headline text-headline-md text-warm-ivory">Your Table Order</h2>
+            <p id="cart-table-subtitle" class="font-body text-label-sm text-royal-gold mt-xs">Table 1 • Vizianagaram Dining Hall</p>
+          </div>
+          <button id="close-cart-btn" type="button" aria-label="Close cart drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold-hairline text-ivory-muted hover:text-royal-gold hover:border-royal-gold">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Cart Items -->
+        <div id="cart-items-list" class="py-md flex flex-col gap-sm max-h-[38vh] overflow-y-auto pr-xs"></div>
+
+        <!-- Special Cooking Instructions -->
+        <div class="mt-sm">
+          <label for="cooking-notes" class="block font-body text-label-sm text-ivory-muted mb-xs">Special Cooking Instructions</label>
+          <textarea id="cooking-notes" rows="2" placeholder="e.g., Less spicy for kids, extra raita on the side..." class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory placeholder:text-ivory-dim font-body text-body-md p-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold"></textarea>
+        </div>
+
+        <!-- Payment Mode Selector -->
+        <div class="mt-md">
+          <span class="block font-body text-label-sm text-ivory-muted mb-xs">Payment Mode</span>
+          <div id="payment-mode-group" class="grid grid-cols-2 gap-sm">
+            <button type="button" data-payment="UPI / Google Pay" class="pay-mode-btn px-sm py-sm rounded-DEFAULT border border-royal-gold bg-surface-elevated text-royal-gold font-body text-label-sm text-center">UPI / Google Pay</button>
+            <button type="button" data-payment="Card" class="pay-mode-btn px-sm py-sm rounded-DEFAULT border border-outline bg-obsidian text-ivory-muted font-body text-label-sm text-center hover:border-gold-hairline">Credit / Debit Card</button>
+            <button type="button" data-payment="Pay at Counter" class="pay-mode-btn col-span-2 px-sm py-sm rounded-DEFAULT border border-outline bg-obsidian text-ivory-muted font-body text-label-sm text-center hover:border-gold-hairline">Pay at Counter</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Totals & Place Order -->
+      <div class="pt-md mt-lg border-t border-outline flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-ivory-muted">Subtotal</span>
+          <span id="cart-subtotal" class="font-body text-body-md text-warm-ivory tabular-nums">₹0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-ivory-muted">GST (5%)</span>
+          <span id="cart-gst" class="font-body text-body-md text-warm-ivory tabular-nums">₹0</span>
+        </div>
+        <div class="flex items-center justify-between pt-xs border-t border-outline">
+          <span class="font-body text-title-md text-warm-ivory">Grand Total</span>
+          <span id="cart-total" class="font-body text-title-lg text-royal-gold tabular-nums">₹0</span>
+        </div>
+
+        <button id="place-order-btn" type="button" class="mt-sm w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors duration-state-change disabled:opacity-50">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          <span id="place-order-btn-label">Place Order</span>
+        </button>
+
+        <div id="order-success-banner" hidden class="mt-sm p-md rounded-DEFAULT bg-surface-elevated border border-veg text-warm-ivory">
+          <p class="font-body text-label-lg text-veg">Order Sent to Kitchen!</p>
+          <p id="order-success-detail" class="font-body text-label-sm text-ivory-muted mt-xs">Your order is now live on the Owner Display via Supabase.</p>
+        </div>
+        <div id="order-error-banner" hidden class="mt-sm p-md rounded-DEFAULT bg-surface-elevated border border-nonveg text-warm-ivory">
+          <p class="font-body text-label-sm text-nonveg" id="order-error-detail">Could not place order. Please try again.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Owner Login Modal -->
+  <dialog id="owner-login-modal" aria-labelledby="owner-login-title" aria-describedby="owner-login-desc" class="rounded-xl bg-charcoal/95 backdrop-blur-md border border-gold-hairline text-warm-ivory p-xl max-w-md w-[94vw]">
+    <header class="flex items-start justify-between gap-md mb-lg">
+      <div>
+        <h2 id="owner-login-title" class="font-headline text-headline-md text-warm-ivory">Owner Login</h2>
+        <p id="owner-login-desc" class="font-body text-body-md text-ivory-muted mt-xs">Sign in to open the Rasa by Vivana Live Order Display &amp; Table QR Sheet.</p>
+      </div>
+      <button id="close-owner-login-btn" type="button" aria-label="Close login modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold-hairline text-ivory-muted hover:text-royal-gold hover:border-royal-gold">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="owner-login-form" class="flex flex-col gap-md">
+      <div>
+        <label for="owner-username" class="block font-body text-label-sm text-ivory-muted mb-xs">Username</label>
+        <input id="owner-username" type="text" placeholder="admin" required autocomplete="username" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+      </div>
+
+      <div>
+        <label for="owner-password" class="block font-body text-label-sm text-ivory-muted mb-xs">Password</label>
+        <input id="owner-password" type="password" placeholder="rasa123" required autocomplete="current-password" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+      </div>
+
+      <p id="owner-login-error" hidden class="text-label-sm text-nonveg bg-nonveg/10 border border-nonveg/40 rounded-DEFAULT px-sm py-xs">Invalid credentials. Demo login: admin / rasa123</p>
+
+      <div class="rounded-DEFAULT bg-obsidian border border-outline px-sm py-xs text-label-sm text-ivory-dim">
+        Demo credentials: <span class="font-mono text-royal-gold">admin</span> / <span class="font-mono text-royal-gold">rasa123</span>
+      </div>
+
+      <button type="submit" class="mt-sm w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+        <span>Login to Dashboard</span>
+      </button>
+    </form>
+  </dialog>
+
+  <!-- Table Reservation & Private Family Dining Modal -->
+  <dialog id="reserve-modal" aria-labelledby="reserve-modal-title" class="rounded-xl bg-charcoal/95 backdrop-blur-md border border-gold-hairline text-warm-ivory p-xl max-w-lg w-[94vw]">
+    <header class="flex items-start justify-between gap-md mb-lg">
+      <div>
+        <h2 id="reserve-modal-title" class="font-headline text-headline-md text-warm-ivory">Reserve a Family Table</h2>
+        <p class="font-body text-body-md text-ivory-muted mt-xs">Book ahead for group dining or our Private Family Lounge.</p>
+      </div>
+      <button id="close-reserve-modal-btn" type="button" aria-label="Close reservation modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold-hairline text-ivory-muted hover:text-royal-gold hover:border-royal-gold">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="reserve-form" class="flex flex-col gap-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <div>
+          <label for="res-name" class="block font-body text-label-sm text-ivory-muted mb-xs">Guest Name</label>
+          <input id="res-name" type="text" placeholder="e.g., Srinivas Rao" required class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+        </div>
+        <div>
+          <label for="res-phone" class="block font-body text-label-sm text-ivory-muted mb-xs">Phone Number</label>
+          <input id="res-phone" type="tel" placeholder="+91 98480 00000" required class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <div>
+          <label for="res-guests" class="block font-body text-label-sm text-ivory-muted mb-xs">Party Size</label>
+          <select id="res-guests" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+            <option>4 Guests</option>
+            <option selected>6–8 Guests (Family)</option>
+            <option>10–14 Guests (Private Lounge)</option>
+          </select>
+        </div>
+        <div>
+          <label for="res-time" class="block font-body text-label-sm text-ivory-muted mb-xs">Date &amp; Time</label>
+          <select id="res-time" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+            <option>Tonight • 7:30 PM</option>
+            <option>Tonight • 8:30 PM</option>
+            <option>Tomorrow • 1:00 PM (Lunch)</option>
+            <option>Tomorrow • 8:00 PM (Dinner)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="res-seating" class="block font-body text-label-sm text-ivory-muted mb-xs">Seating &amp; Occasion</label>
+        <input id="res-seating" type="text" placeholder="Private Family Lounge • Birthday / Family Dinner" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+      </div>
+
+      <button id="reserve-submit-btn" type="submit" class="mt-sm w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span>Confirm Table Reservation</span>
+      </button>
+
+      <div id="reserve-success-banner" hidden class="p-md rounded-DEFAULT bg-surface-elevated border border-veg text-warm-ivory">
+        <p class="font-body text-label-lg text-veg">Reservation Confirmed</p>
+        <p class="font-body text-label-sm text-ivory-muted mt-xs">Saved to Supabase — visible immediately on the Owner Reservations tab.</p>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div id="floating-cart-bar" hidden class="fixed bottom-4 inset-x-4 z-30 md:hidden">
+    <button type="button" onclick="document.getElementById('cart-drawer').showModal()" class="w-full flex items-center justify-between px-lg py-md rounded-full bg-royal-gold text-on-royal-gold shadow-xl font-body font-semibold">
+      <span id="floating-cart-summary">1 item • ₹0</span>
+      <span class="inline-flex items-center gap-xs">View Cart <span class="material-symbols-outlined text-title-md">arrow_forward</span></span>
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/supabase-client.js"></script>
+  <script>
+    const CATEGORIES = window.RASA_CONFIG.CATEGORIES;
+
+    // Parse URL param ?table=1..12
+    function getInitialTable() {
+      const params = new URLSearchParams(window.location.search);
+      const t = parseInt(params.get('table'), 10);
+      if (!isNaN(t) && t >= 1 && t <= window.RASA_CONFIG.TOTAL_TABLES) {
+        return t;
+      }
+      const saved = parseInt(localStorage.getItem('rasa_active_table'), 10);
+      if (!isNaN(saved) && saved >= 1 && saved <= window.RASA_CONFIG.TOTAL_TABLES) {
+        return saved;
+      }
+      return 1;
+    }
+
+    let activeTable = getInitialTable();
+    let menuItems = [];
+    let tables = Array.from({ length: 12 }, (_, i) => ({
+      table_number: i + 1,
+      label: `T${i + 1}`,
+      seats: i === 11 ? 12 : (i === 3 || i === 6 || i === 9 ? 6 : 4),
+      zone: i === 11 ? 'Private Family Lounge' : (i === 8 || i === 10 ? 'Window Seating' : 'Main Dining Hall'),
+      status: 'Free'
+    }));
+    let activeCategory = 'All';
+    let vegOnly = false;
+    let searchQuery = '';
+    let selectedPayment = 'UPI / Google Pay';
+    let cart = {};
+
+    function loadCartForTable(t) {
+      try {
+        cart = JSON.parse(localStorage.getItem(`rasa_cart_t${t}`) || '{}') || {};
+      } catch (_) {
+        cart = {};
+      }
+    }
+
+    function saveCartForTable(t) {
+      try {
+        localStorage.setItem(`rasa_cart_t${t}`, JSON.stringify(cart));
+      } catch (_) {}
+    }
+
+    function updateTableUI() {
+      localStorage.setItem('rasa_active_table', String(activeTable));
+      const tObj = tables.find(x => x.table_number === activeTable);
+      const isOcc = tObj && tObj.status === 'Occupied';
+      document.getElementById('nav-table-label').textContent = `Table ${activeTable}`;
+      document.getElementById('nav-table-dot').className = `w-2 h-2 rounded-full ${isOcc ? 'bg-status-pending' : 'bg-veg'}`;
+      document.getElementById('hero-order-btn-text').textContent = `Order from Table ${activeTable}`;
+      document.getElementById('highlights-heading').textContent = `House Favorites at Table ${activeTable}`;
+      document.getElementById('cart-table-subtitle').textContent = `Table ${activeTable} • ${tObj ? tObj.zone : 'Vizianagaram Dining Hall'}`;
+
+      // Keep URL updated without reload
+      const url = new URL(window.location.href);
+      url.searchParams.set('table', String(activeTable));
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function renderTableSelector() {
+      const grid = document.getElementById('table-selector-grid');
+      grid.innerHTML = tables.map(t => {
+        const selected = t.table_number === activeTable;
+        const occ = t.status === 'Occupied';
+        return `
+          <button type="button" onclick="selectTable(${t.table_number})" class="p-md rounded-lg border text-left flex flex-col gap-xs transition-colors ${selected ? 'bg-royal-gold text-on-royal-gold border-royal-gold' : 'bg-obsidian text-warm-ivory border-gold-hairline hover:border-royal-gold'}">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-headline text-title-lg">T${t.table_number}</span>
+              <span class="w-2.5 h-2.5 rounded-full ${selected ? 'bg-on-royal-gold' : (occ ? 'bg-status-pending' : 'bg-veg')}"></span>
+            </div>
+            <span class="text-xs ${selected ? 'text-on-royal-gold/80' : 'text-ivory-dim'}">${t.seats} seats • ${t.status}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectTable = function (num) {
+      activeTable = Number(num);
+      loadCartForTable(activeTable);
+      updateTableUI();
+      renderMenu();
+      renderCart();
+      document.getElementById('table-selector-modal').close();
+    };
+
+    function countForCategory(catId) {
+      return menuItems.filter(item => {
+        if (vegOnly && !item.veg) return false;
+        if (catId === 'All') return true;
+        if (catId === 'Popular') return item.popular;
+        return item.category === catId;
+      }).length;
+    }
+
+    function renderCategoryControls() {
+      // Quick horizontal pills
+      const tablist = document.getElementById('category-tablist');
+      tablist.innerHTML = CATEGORIES.map(cat => {
+        const selected = cat.id === activeCategory;
+        const count = countForCategory(cat.id);
+        return `
+          <button role="tab" aria-selected="${selected}" onclick="selectCategory('${cat.id.replace(/'/g, "\\'")}')" class="shrink-0 inline-flex items-center gap-xs px-md py-xs rounded-full font-body text-label-sm transition-colors duration-state-change whitespace-nowrap ${selected ? 'bg-royal-gold text-on-royal-gold font-semibold' : 'bg-charcoal border border-gold-hairline text-ivory-muted hover:text-warm-ivory hover:border-royal-gold'}">
+            <span>${cat.id === 'All' ? 'All' : cat.label}</span>
+            <span class="text-[11px] tabular-nums ${selected ? 'text-on-royal-gold/80' : 'text-ivory-dim'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Centered Pop-Up Modal Grid
+      const modalGrid = document.getElementById('categories-modal-grid');
+      modalGrid.innerHTML = CATEGORIES.map(cat => {
+        const selected = cat.id === activeCategory;
+        const count = countForCategory(cat.id);
+        return `
+          <button type="button" onclick="selectCategory('${cat.id.replace(/'/g, "\\'")}', true)" class="flex items-start gap-md p-md rounded-lg border text-left transition-colors ${selected ? 'bg-surface-elevated border-royal-gold' : 'bg-obsidian border-outline hover:border-gold-hairline'}">
+            <span class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center ${selected ? 'bg-royal-gold text-on-royal-gold' : 'bg-charcoal border border-gold-hairline text-royal-gold'}">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">${cat.icon}</span>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-body text-title-md text-warm-ivory truncate">${cat.label}</span>
+                <span class="px-2 py-0.5 rounded-full bg-charcoal border border-gold-hairline text-[11px] text-royal-gold tabular-nums shrink-0">${count}</span>
+              </div>
+              <p class="font-body text-label-sm text-ivory-dim mt-0.5 line-clamp-1">${cat.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Update active badges
+      const activeObj = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
+      document.getElementById('showing-category-badge').textContent = activeObj.label;
+      document.getElementById('active-category-pill').textContent = activeCategory === 'All' ? 'All' : activeObj.label.split(' ')[0];
+      document.getElementById('reset-filters-btn').hidden = (activeCategory === 'All' && !vegOnly && !searchQuery);
+    }
+
+    window.selectCategory = function (catId, closeModal = false) {
+      activeCategory = catId;
+      renderCategoryControls();
+      renderMenu();
+      if (closeModal) {
+        document.getElementById('categories-modal').close();
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const emptyState = document.getElementById('menu-empty-state');
+      const filtered = menuItems.filter(item => {
+        if (vegOnly && !item.veg) return false;
+        if (activeCategory === 'Popular' && !item.popular) return false;
+        if (activeCategory !== 'All' && activeCategory !== 'Popular' && item.category !== activeCategory) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          if (
+            !item.name.toLowerCase().includes(q) &&
+            !item.category.toLowerCase().includes(q) &&
+            !item.desc.toLowerCase().includes(q)
+          ) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      document.getElementById('showing-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'dish' : 'dishes'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.hidden = false;
+        return;
+      }
+      emptyState.hidden = true;
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const dotBorder = item.veg ? 'border-veg' : 'border-nonveg';
+        const dotBg = item.veg ? 'bg-veg' : 'bg-nonveg';
+        const actionHtml = qty === 0
+          ? `<button type="button" onclick="addDishById('${item.id}')" class="inline-flex items-center gap-xs px-md py-xs rounded-DEFAULT border border-royal-gold text-royal-gold hover:bg-royal-gold hover:text-on-royal-gold transition-colors duration-state-change">
+               <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+               <span class="font-body text-label-lg">Add</span>
+             </button>`
+          : `<div class="inline-flex items-center gap-sm rounded-DEFAULT bg-surface-elevated border border-royal-gold px-sm py-xs">
+               <button type="button" onclick="updateQty('${item.id}', -1)" aria-label="Decrease quantity" class="text-royal-gold hover:text-gold-bright font-body text-label-lg px-xs">−</button>
+               <span class="font-body text-label-lg text-warm-ivory tabular-nums">${qty}</span>
+               <button type="button" onclick="updateQty('${item.id}', 1)" aria-label="Increase quantity" class="text-royal-gold hover:text-gold-bright font-body text-label-lg px-xs">+</button>
+             </div>`;
+
+        return `
+          <article class="rounded-lg bg-charcoal border border-gold-hairline overflow-hidden flex flex-col justify-between hover:border-royal-gold transition-colors duration-state-change">
+            <div>
+              <div class="relative h-48 overflow-hidden bg-surface-elevated">
+                <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${item.fallbackImage}'" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+                ${item.popular ? `<span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obsidian/85 backdrop-blur-sm border border-royal-gold text-royal-gold text-[11px] font-semibold"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings:'FILL' 1">local_fire_department</span>Popular</span>` : ''}
+                <span class="absolute top-3 right-3 inline-flex items-center justify-center w-5 h-5 rounded-sm bg-obsidian/85 border ${dotBorder}" title="${item.veg ? 'Vegetarian' : 'Non-Vegetarian'}">
+                  <span class="w-2.5 h-2.5 rounded-full ${dotBg}"></span>
+                </span>
+              </div>
+              <div class="p-lg flex flex-col gap-xs">
+                <span class="font-body text-[11px] text-gold-muted uppercase tracking-wider">${item.category}</span>
+                <h3 class="font-body text-title-md text-warm-ivory">${item.name}</h3>
+                <p class="font-body text-body-md text-ivory-muted mt-xs">${item.desc}</p>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-outline flex items-center justify-between">
+              <span class="font-body text-title-md text-royal-gold tabular-nums">${RasaDB.formatINR(item.price)}</span>
+              ${actionHtml}
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      const badge = document.getElementById('cart-count-badge');
+      const floatingBar = document.getElementById('floating-cart-bar');
+      let totalCount = 0;
+      let subtotal = 0;
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+
+      if (entries.length === 0) {
+        list.innerHTML = `<p class="font-body text-body-md text-ivory-muted py-lg text-center">Your Table ${activeTable} cart is empty. Add dishes from the menu.</p>`;
+      } else {
+        list.innerHTML = entries.map(([id, qty]) => {
+          const item = menuItems.find(d => d.id === id);
+          if (!item) return '';
+          totalCount += qty;
+          subtotal += item.price * qty;
+          return `
+            <div class="flex items-center justify-between gap-md p-sm rounded-DEFAULT bg-obsidian border border-outline">
+              <div class="flex-1 min-w-0">
+                <p class="font-body text-title-md text-warm-ivory truncate">${item.name}</p>
+                <p class="font-body text-label-sm text-royal-gold tabular-nums">${RasaDB.formatINR(item.price)} × ${qty} = ${RasaDB.formatINR(item.price * qty)}</p>
+              </div>
+              <div class="inline-flex items-center gap-sm rounded-DEFAULT bg-charcoal border border-gold-hairline px-sm py-xs shrink-0">
+                <button type="button" onclick="updateQty('${item.id}', -1)" class="text-royal-gold font-body text-label-lg px-xs">−</button>
+                <span class="font-body text-label-lg text-warm-ivory tabular-nums">${qty}</span>
+                <button type="button" onclick="updateQty('${item.id}', 1)" class="text-royal-gold font-body text-label-lg px-xs">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const gst = Math.round(subtotal * window.RASA_CONFIG.GST_RATE);
+      const grandTotal = subtotal + gst;
+      badge.textContent = totalCount;
+      document.getElementById('cart-subtotal').textContent = RasaDB.formatINR(subtotal);
+      document.getElementById('cart-gst').textContent = RasaDB.formatINR(gst);
+      document.getElementById('cart-total').textContent = RasaDB.formatINR(grandTotal);
+      document.getElementById('place-order-btn').disabled = entries.length === 0;
+
+      if (totalCount > 0) {
+        floatingBar.hidden = false;
+        document.getElementById('floating-cart-summary').textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'} • ${RasaDB.formatINR(grandTotal)}`;
+      } else {
+        floatingBar.hidden = true;
+      }
+    }
+
+    window.addDishById = function (id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCartForTable(activeTable);
+      document.getElementById('order-success-banner').hidden = true;
+      document.getElementById('order-error-banner').hidden = true;
+      renderMenu();
+      renderCart();
+    };
+
+    window.updateQty = function (id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      saveCartForTable(activeTable);
+      renderMenu();
+      renderCart();
+    };
+
+    // Event bindings
+    document.getElementById('veg-only-toggle').addEventListener('click', (e) => {
+      vegOnly = !vegOnly;
+      const btn = e.currentTarget;
+      btn.setAttribute('aria-checked', String(vegOnly));
+      btn.className = vegOnly
+        ? 'inline-flex items-center gap-sm h-11 px-md rounded-full bg-veg-tint border border-veg text-warm-ivory transition-colors duration-state-change'
+        : 'inline-flex items-center gap-sm h-11 px-md rounded-full bg-charcoal border border-gold-hairline text-ivory-muted hover:border-royal-gold transition-colors duration-state-change';
+      document.getElementById('veg-switch-track').className = `relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${vegOnly ? 'bg-veg' : 'bg-outline'}`;
+      document.getElementById('veg-switch-thumb').className = `inline-block h-3.5 w-3.5 transform rounded-full bg-warm-ivory transition-transform ${vegOnly ? 'translate-x-4' : 'translate-x-1'}`;
+      renderCategoryControls();
+      renderMenu();
+    });
+
+    const searchInput = document.getElementById('menu-search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      clearSearchBtn.hidden = searchQuery.length === 0;
+      renderCategoryControls();
+      renderMenu();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.hidden = true;
+      searchInput.focus();
+      renderCategoryControls();
+      renderMenu();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      activeCategory = 'All';
+      vegOnly = false;
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.hidden = true;
+      const vegBtn = document.getElementById('veg-only-toggle');
+      vegBtn.setAttribute('aria-checked', 'false');
+      vegBtn.className = 'inline-flex items-center gap-sm h-11 px-md rounded-full bg-charcoal border border-gold-hairline text-ivory-muted hover:border-royal-gold transition-colors duration-state-change';
+      document.getElementById('veg-switch-track').className = 'relative inline-flex h-5 w-9 items-center rounded-full bg-outline transition-colors';
+      document.getElementById('veg-switch-thumb').className = 'inline-block h-3.5 w-3.5 transform rounded-full bg-warm-ivory transition-transform translate-x-1';
+      renderCategoryControls();
+      renderMenu();
+    });
+
+    // Modals & Drawers
+    const categoriesModal = document.getElementById('categories-modal');
+    document.getElementById('open-categories-modal-btn').addEventListener('click', () => categoriesModal.showModal());
+    document.getElementById('close-categories-modal-btn').addEventListener('click', () => categoriesModal.close());
+    categoriesModal.addEventListener('click', (e) => { if (e.target === categoriesModal) categoriesModal.close(); });
+
+    const tableModal = document.getElementById('table-selector-modal');
+    document.getElementById('open-table-selector-btn').addEventListener('click', () => {
+      renderTableSelector();
+      tableModal.showModal();
+    });
+    document.getElementById('close-table-selector-btn').addEventListener('click', () => tableModal.close());
+    tableModal.addEventListener('click', (e) => { if (e.target === tableModal) tableModal.close(); });
+
+    const cartDrawer = document.getElementById('cart-drawer');
+    document.getElementById('open-cart-btn').addEventListener('click', () => cartDrawer.showModal());
+    document.getElementById('hero-order-btn').addEventListener('click', () => cartDrawer.showModal());
+    document.getElementById('close-cart-btn').addEventListener('click', () => cartDrawer.close());
+
+    document.querySelectorAll('.pay-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPayment = btn.dataset.payment;
+        document.querySelectorAll('.pay-mode-btn').forEach(b => {
+          const active = b === btn;
+          const spanClass = b.dataset.payment === 'Pay at Counter' ? 'col-span-2 ' : '';
+          b.className = active
+            ? `${spanClass}pay-mode-btn px-sm py-sm rounded-DEFAULT border border-royal-gold bg-surface-elevated text-royal-gold font-body text-label-sm text-center`
+            : `${spanClass}pay-mode-btn px-sm py-sm rounded-DEFAULT border border-outline bg-obsidian text-ivory-muted font-body text-label-sm text-center hover:border-gold-hairline`;
+        });
+      });
+    });
+
+    // Place Order -> Supabase + localStorage
+    document.getElementById('place-order-btn').addEventListener('click', async () => {
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      if (entries.length === 0) return;
+
+      const btn = document.getElementById('place-order-btn');
+      const label = document.getElementById('place-order-btn-label');
+      const okBanner = document.getElementById('order-success-banner');
+      const errBanner = document.getElementById('order-error-banner');
+      okBanner.hidden = true;
+      errBanner.hidden = true;
+      btn.disabled = true;
+      label.textContent = 'Sending Order...';
+
+      const items = entries.map(([id, qty]) => {
+        const d = menuItems.find(x => x.id === id);
+        return { id: d.id, name: d.name, price: d.price, qty, is_veg: d.veg };
+      });
+      const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const gst = Math.round(subtotal * window.RASA_CONFIG.GST_RATE);
+      const totalAmount = subtotal + gst;
+      const note = document.getElementById('cooking-notes').value.trim() || 'Standard spice level';
+
+      try {
+        const created = await RasaDB.createOrder({
+          tableNumber: activeTable,
+          items,
+          note,
+          paymentMode: selectedPayment,
+          subtotal,
+          gst,
+          totalAmount
+        });
+        cart = {};
+        saveCartForTable(activeTable);
+        document.getElementById('cooking-notes').value = '';
+        renderMenu();
+        renderCart();
+        document.getElementById('order-success-detail').textContent = `Order ${created.order_code || ''} for Table ${activeTable} (${RasaDB.formatINR(totalAmount)}) is now live on the Owner Display.`;
+        okBanner.hidden = false;
+      } catch (err) {
+        console.error(err);
+        document.getElementById('order-error-detail').textContent = 'Order saved locally. Supabase sync warning: ' + (err.message || err);
+        errBanner.hidden = false;
+      } finally {
+        label.textContent = 'Place Order';
+        renderCart();
+      }
+    });
+
+    // Owner Login Modal (admin / rasa123)
+    const ownerModal = document.getElementById('owner-login-modal');
+    document.getElementById('open-owner-login-btn').addEventListener('click', () => {
+      document.getElementById('owner-login-error').hidden = true;
+      ownerModal.showModal();
+    });
+    document.getElementById('close-owner-login-btn').addEventListener('click', () => ownerModal.close());
+    document.getElementById('owner-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('owner-username').value.trim();
+      const pass = document.getElementById('owner-password').value;
+      if (user === window.RASA_CONFIG.DEMO_OWNER.user && pass === window.RASA_CONFIG.DEMO_OWNER.pass) {
+        sessionStorage.setItem('rasa_owner_auth', 'true');
+        window.location.href = 'owner.html';
+      } else {
+        document.getElementById('owner-login-error').hidden = false;
+      }
+    });
+
+    // Reservation Modal -> Supabase
+    const reserveModal = document.getElementById('reserve-modal');
+    document.getElementById('open-reserve-modal-btn').addEventListener('click', () => {
+      document.getElementById('reserve-success-banner').hidden = true;
+      reserveModal.showModal();
+    });
+    document.getElementById('close-reserve-modal-btn').addEventListener('click', () => reserveModal.close());
+    document.getElementById('reserve-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('reserve-submit-btn');
+      btn.disabled = true;
+      try {
+        await RasaDB.createReservation({
+          guestName: document.getElementById('res-name').value.trim() || 'Guest Family',
+          phone: document.getElementById('res-phone').value.trim() || '+91 98480 00000',
+          partySize: document.getElementById('res-guests').value,
+          timeSlot: document.getElementById('res-time').value,
+          seating: document.getElementById('res-seating').value.trim() || 'Private Family Lounge',
+          occasion: 'Family Dining'
+        });
+        document.getElementById('reserve-success-banner').hidden = false;
+        e.target.reset();
+      } catch (err) {
+        alert('Could not save reservation: ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Bootstrap from Supabase
+    async function init() {
+      loadCartForTable(activeTable);
+      updateTableUI();
+      try {
+        const [items, tbls] = await Promise.all([RasaDB.fetchMenuItems(), RasaDB.fetchTables()]);
+        menuItems = items;
+        if (tbls && tbls.length) tables = tbls;
+        updateTableUI();
+        renderCategoryControls();
+        renderMenu();
+        renderCart();
+
+        // Listen for table status updates in real time
+        RasaDB.subscribeRealtime({
+          onTables: async () => {
+            try {
+              tables = await RasaDB.fetchTables();
+              updateTableUI();
+              if (tableModal.open) renderTableSelector();
+            } catch (_) {}
+          }
+        });
+      } catch (err) {
+        console.error('Supabase init error:', err);
+        const pill = document.getElementById('db-sync-pill');
+        pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-status-pending"></span> Offline Mode';
+        document.getElementById('showing-count').textContent = 'Failed to load menu from Supabase';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
