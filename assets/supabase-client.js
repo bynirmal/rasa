@@ -69,6 +69,31 @@
     return data || [];
   }
 
+  async function fetchOpenOrdersForTable(tableNumber) {
+    const sb = getClient();
+    if (!sb) throw new Error('Supabase SDK not loaded');
+    const { data, error } = await sb
+      .from('orders')
+      .select('*')
+      .eq('table_number', Number(tableNumber))
+      .eq('is_closed', false)
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function closeTableOrders(tableNumber) {
+    const sb = getClient();
+    if (!sb) return null;
+    const { error } = await sb
+      .from('orders')
+      .update({ is_closed: true })
+      .eq('table_number', Number(tableNumber))
+      .eq('is_closed', false);
+    if (error) throw error;
+    return true;
+  }
+
   async function setTableStatus(tableNumber, status) {
     const sb = getClient();
     if (!sb) return null;
@@ -79,6 +104,13 @@
       .select()
       .single();
     if (error) throw error;
+
+    // When owner marks a table Empty, close its open orders so the next guest starts fresh
+    if (status === 'Free') {
+      try {
+        await closeTableOrders(tableNumber);
+      } catch (_) {}
+    }
     return data;
   }
 
@@ -137,21 +169,10 @@
     const { data, error } = await (isUuid ? query.eq('id', orderIdOrCode) : query.eq('order_code', orderIdOrCode)).select().single();
     if (error) throw error;
 
-    // Auto-sync table status based on remaining active orders
-    if (tableNumber) {
+    // Keep table occupied until owner explicitly marks it Empty/closes it
+    if (tableNumber && nextStatus !== 'Served') {
       try {
-        if (nextStatus === 'Served') {
-          const { data: remaining } = await sb
-            .from('orders')
-            .select('id')
-            .eq('table_number', Number(tableNumber))
-            .in('status', ['Pending', 'Preparing']);
-          if (!remaining || remaining.length === 0) {
-            await setTableStatus(tableNumber, 'Free');
-          }
-        } else {
-          await setTableStatus(tableNumber, 'Occupied');
-        }
+        await setTableStatus(tableNumber, 'Occupied');
       } catch (_) {}
     }
 
@@ -284,6 +305,8 @@
     fetchTables,
     setTableStatus,
     fetchOrders,
+    fetchOpenOrdersForTable,
+    closeTableOrders,
     createOrder,
     updateOrderStatus,
     fetchReservations,
