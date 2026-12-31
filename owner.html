@@ -210,6 +210,27 @@
 
       <!-- TAB 1: Live Kitchen / Order Queue Grid -->
       <section id="panel-queue" role="tabpanel" aria-labelledby="tab-queue" class="flex flex-col gap-lg">
+        <!-- Owner-Only Quick Table Status Controls (T1-T12) -->
+        <div class="rounded-lg bg-charcoal border border-gold-hairline p-lg flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-warm-ivory flex items-center gap-xs">
+                <span class="material-symbols-outlined text-royal-gold text-title-md" aria-hidden="true">lock</span>
+                Table Status Control (Owner Only)
+              </h2>
+              <p class="font-body text-label-sm text-ivory-muted">Click any table below to switch between <span class="text-veg font-semibold">Empty</span> and <span class="text-status-pending font-semibold">Occupied</span>. Updates customer view live via Supabase.</p>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span id="table-control-toast" hidden class="px-sm py-xs rounded-full bg-surface-elevated border border-royal-gold text-royal-gold text-label-sm"></span>
+              <button id="mark-all-empty-btn" type="button" onclick="markAllTablesEmpty()" class="inline-flex items-center gap-xs px-md py-xs rounded-full border border-gold-hairline text-ivory-muted hover:border-royal-gold hover:text-royal-gold text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
+                Mark All Empty
+              </button>
+            </div>
+          </div>
+          <div id="owner-tables-bar" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-sm"></div>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-md">
           <div>
             <h1 class="font-headline text-headline-md text-warm-ivory">Live Kitchen &amp; Table Order Queue</h1>
@@ -389,6 +410,7 @@
         await RasaDB.updateOrderStatus(orderId, nextStatus, tableNumber);
         tables = await RasaDB.fetchTables();
         updateKPIs();
+        renderOwnerTablesBar();
         renderQrGrid();
       } catch (err) {
         console.error('Failed to update status:', err);
@@ -412,6 +434,24 @@
       return qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
     }
 
+    function renderOwnerTablesBar() {
+      const bar = document.getElementById('owner-tables-bar');
+      if (!bar) return;
+      const list = tables.length ? tables : Array.from({ length: 12 }, (_, i) => ({
+        table_number: i + 1, label: `T${i + 1}`, seats: 4, zone: 'Main Dining Hall', status: 'Free'
+      }));
+      bar.innerHTML = list.map(t => {
+        const occ = t.status === 'Occupied';
+        const nextStatus = occ ? 'Free' : 'Occupied';
+        return `
+          <button type="button" onclick="toggleTableStatus(${t.table_number}, '${nextStatus}')" title="Click to mark Table ${t.table_number} as ${occ ? 'Empty' : 'Occupied'}" class="p-sm rounded-lg border flex flex-col items-center justify-center gap-0.5 transition-colors ${occ ? 'bg-status-pending/15 border-status-pending text-status-pending hover:bg-status-pending/25' : 'bg-veg/15 border-veg text-warm-ivory hover:bg-veg/25'}">
+            <span class="font-headline text-title-md leading-tight">T${t.table_number}</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wide ${occ ? 'text-status-pending' : 'text-veg'}">${occ ? 'Occupied' : 'Empty'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
     function renderQrGrid() {
       const grid = document.getElementById('qr-grid');
       const list = tables.length ? tables : Array.from({ length: 12 }, (_, i) => ({
@@ -425,7 +465,7 @@
           <article class="qr-card rounded-lg bg-charcoal border ${occ ? 'border-status-pending' : 'border-gold-hairline'} p-lg flex flex-col items-center text-center gap-md">
             <div class="w-full flex items-center justify-between gap-xs">
               <span class="font-body text-label-sm text-ivory-dim">${t.zone}</span>
-              <button type="button" onclick="toggleTableStatus(${t.table_number}, '${occ ? 'Free' : 'Occupied'}')" title="Click to toggle Free/Occupied" class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${occ ? 'bg-status-pending text-on-status-pending' : 'bg-veg text-white'}">${t.status}</button>
+              <button type="button" onclick="toggleTableStatus(${t.table_number}, '${occ ? 'Free' : 'Occupied'}')" title="Click to toggle Empty/Occupied" class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${occ ? 'bg-status-pending text-on-status-pending' : 'bg-veg text-white'}">${occ ? 'Occupied' : 'Empty'}</button>
             </div>
 
             <div class="flex flex-col">
@@ -452,14 +492,47 @@
       }).join('');
     }
 
+    function showTableToast(msg) {
+      const t1 = document.getElementById('table-control-toast');
+      if (t1) {
+        t1.textContent = msg;
+        t1.hidden = false;
+        setTimeout(() => { t1.hidden = true; }, 2600);
+      }
+      notifyQrAction(msg);
+    }
+
     window.toggleTableStatus = async function (tableNum, nextStatus) {
+      if (sessionStorage.getItem('rasa_owner_auth') !== 'true') {
+        document.getElementById('auth-gate').hidden = false;
+        return;
+      }
       const target = tables.find(t => t.table_number === tableNum);
       if (target) target.status = nextStatus;
       updateKPIs();
+      renderOwnerTablesBar();
       renderQrGrid();
       try {
         await RasaDB.setTableStatus(tableNum, nextStatus);
-        notifyQrAction(`Table ${tableNum} marked as ${nextStatus}`);
+        showTableToast(`Table ${tableNum} marked as ${nextStatus === 'Free' ? 'Empty' : 'Occupied'}`);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    window.markAllTablesEmpty = async function () {
+      if (sessionStorage.getItem('rasa_owner_auth') !== 'true') {
+        document.getElementById('auth-gate').hidden = false;
+        return;
+      }
+      if (!confirm('Mark all 12 tables (T1–T12) as Empty?')) return;
+      tables.forEach(t => { t.status = 'Free'; });
+      updateKPIs();
+      renderOwnerTablesBar();
+      renderQrGrid();
+      try {
+        await Promise.all(tables.map(t => RasaDB.setTableStatus(t.table_number, 'Free')));
+        showTableToast('All 12 tables marked as Empty');
       } catch (err) {
         console.error(err);
       }
@@ -572,6 +645,7 @@
         tables = tblData;
         reservations = resData;
         renderOrders();
+        renderOwnerTablesBar();
         renderQrGrid();
         renderReservations();
       } catch (err) {

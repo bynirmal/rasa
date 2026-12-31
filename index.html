@@ -696,7 +696,7 @@
               <span class="font-headline text-title-lg">T${t.table_number}</span>
               <span class="w-2.5 h-2.5 rounded-full ${selected ? 'bg-on-royal-gold' : (occ ? 'bg-status-pending' : 'bg-veg')}"></span>
             </div>
-            <span class="text-xs ${selected ? 'text-on-royal-gold/80' : 'text-ivory-dim'}">${t.seats} seats • ${t.status}</span>
+            <span class="text-xs ${selected ? 'text-on-royal-gold/80' : 'text-ivory-dim'}">${t.seats} seats • ${t.status === 'Occupied' ? 'Occupied' : 'Empty'}</span>
           </button>
         `;
       }).join('');
