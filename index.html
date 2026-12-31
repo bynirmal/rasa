@@ -160,6 +160,28 @@
       </div>
     </header>
 
+    <!-- Prominent Quick Food Search Bar (Synced per Table QR for instant finding & adding) -->
+    <div class="sticky top-20 z-30 bg-charcoal/95 backdrop-blur-md border-b border-gold-hairline">
+      <div class="max-w-7xl mx-auto px-md md:px-xl py-sm relative">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-royal-gold absolute left-4 text-title-md pointer-events-none" aria-hidden="true">search</span>
+          <input
+            id="top-quick-search"
+            type="search"
+            placeholder="Search any dish for Table 1 (e.g., biryani, butter chicken, paneer, naan)..."
+            aria-label="Quick search dishes and add to table order"
+            autocomplete="off"
+            class="w-full h-11 pl-11 pr-24 rounded-full bg-obsidian border border-gold-hairline text-warm-ivory placeholder:text-ivory-dim font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold"
+          >
+          <button id="top-search-clear-btn" type="button" hidden aria-label="Clear quick search" class="absolute right-12 w-7 h-7 rounded-full bg-surface-elevated text-ivory-muted hover:text-royal-gold flex items-center justify-center text-base font-bold">×</button>
+          <span id="top-search-table-tag" class="absolute right-3 px-2 py-0.5 rounded-full bg-surface-elevated border border-gold-hairline text-royal-gold text-[11px] font-semibold pointer-events-none">T1</span>
+        </div>
+
+        <!-- Instant Search Results Dropdown with Direct + Add / Qty Stepper -->
+        <div id="top-search-results" hidden class="mt-xs rounded-xl bg-charcoal border border-royal-gold/70 shadow-2xl max-h-96 overflow-y-auto divide-y divide-outline/60"></div>
+      </div>
+    </div>
+
     <main class="flex-1">
       <!-- Hero Section -->
       <section id="home" class="relative overflow-hidden border-b border-gold-hairline">
@@ -723,6 +745,10 @@
       const isOcc = tObj && tObj.status === 'Occupied';
       document.getElementById('nav-table-label').textContent = `Table ${activeTable}`;
       document.getElementById('nav-table-dot').className = `w-2 h-2 rounded-full ${isOcc ? 'bg-status-pending' : 'bg-veg'}`;
+      const topSearch = document.getElementById('top-quick-search');
+      if (topSearch) topSearch.placeholder = `Search any dish for Table ${activeTable} (e.g., biryani, butter chicken, paneer, naan)...`;
+      const topTag = document.getElementById('top-search-table-tag');
+      if (topTag) topTag.textContent = `T${activeTable}`;
       document.getElementById('hero-order-btn-text').textContent = `Order from Table ${activeTable}`;
       document.getElementById('highlights-heading').textContent = `House Favorites at Table ${activeTable}`;
       document.getElementById('cart-table-subtitle').textContent = `Table ${activeTable} • ${tObj ? tObj.zone : 'Vizianagaram Dining Hall'}`;
@@ -945,6 +971,7 @@
       document.getElementById('order-error-banner').hidden = true;
       renderMenu();
       renderCart();
+      renderTopSearchResults();
     };
 
     window.updateQty = function (id, delta) {
@@ -954,7 +981,99 @@
       saveCartForTable(activeTable);
       renderMenu();
       renderCart();
+      renderTopSearchResults();
     };
+
+    // Prominent Top Quick Search Bar with Instant + Add Dropdown
+    const topQuickSearch = document.getElementById('top-quick-search');
+    const topSearchClearBtn = document.getElementById('top-search-clear-btn');
+    const topSearchResults = document.getElementById('top-search-results');
+
+    function renderTopSearchResults() {
+      if (!topQuickSearch || !topSearchResults) return;
+      const q = topQuickSearch.value.trim().toLowerCase();
+      topSearchClearBtn.hidden = q.length === 0;
+      if (!q) {
+        topSearchResults.hidden = true;
+        topSearchResults.innerHTML = '';
+        return;
+      }
+
+      const matches = menuItems.filter(item => {
+        if (vegOnly && !item.veg) return false;
+        return item.name.toLowerCase().includes(q)
+          || item.category.toLowerCase().includes(q)
+          || item.desc.toLowerCase().includes(q);
+      });
+
+      topSearchResults.hidden = false;
+      if (matches.length === 0) {
+        topSearchResults.innerHTML = `<div class="p-md text-center text-body-md text-ivory-muted">No dishes found for "<span class="text-royal-gold">${q}</span>"</div>`;
+        return;
+      }
+
+      topSearchResults.innerHTML = matches.slice(0, 8).map(item => {
+        const qty = cart[item.id] || 0;
+        const dotBorder = item.veg ? 'border-veg' : 'border-nonveg';
+        const dotBg = item.veg ? 'bg-veg' : 'bg-nonveg';
+        const ctrl = qty === 0
+          ? `<button type="button" onclick="addDishById('${item.id}')" class="shrink-0 inline-flex items-center gap-xs px-md py-xs rounded-full bg-royal-gold text-on-royal-gold hover:bg-gold-bright font-body text-label-sm font-semibold transition-colors">
+               <span class="material-symbols-outlined text-body-md">add</span> Add
+             </button>`
+          : `<div class="shrink-0 inline-flex items-center gap-xs rounded-full bg-obsidian border border-royal-gold px-sm py-xs">
+               <button type="button" onclick="updateQty('${item.id}', -1)" class="text-royal-gold font-bold px-xs">−</button>
+               <span class="text-warm-ivory text-label-sm font-semibold tabular-nums">${qty}</span>
+               <button type="button" onclick="updateQty('${item.id}', 1)" class="text-royal-gold font-bold px-xs">+</button>
+             </div>`;
+
+        return `
+          <div class="flex items-center gap-md p-sm hover:bg-surface-elevated transition-colors">
+            <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='${item.fallbackImage}'" class="w-12 h-12 rounded-DEFAULT object-cover shrink-0 bg-obsidian">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-xs">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-sm border ${dotBorder} shrink-0"><span class="w-1.5 h-1.5 rounded-full ${dotBg}"></span></span>
+                <p class="font-body text-body-md text-warm-ivory font-semibold truncate">${item.name}</p>
+              </div>
+              <p class="text-[11px] text-ivory-dim truncate">${item.category} • <span class="text-royal-gold font-semibold tabular-nums">${RasaDB.formatINR(item.price)}</span></p>
+            </div>
+            ${ctrl}
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (topQuickSearch) {
+      topQuickSearch.addEventListener('input', () => {
+        // Also mirror into menu search filter
+        searchQuery = topQuickSearch.value.trim();
+        searchInput.value = searchQuery;
+        clearSearchBtn.hidden = searchQuery.length === 0;
+        renderTopSearchResults();
+        renderCategoryControls();
+        renderMenu();
+      });
+      topQuickSearch.addEventListener('focus', () => {
+        if (topQuickSearch.value.trim()) renderTopSearchResults();
+      });
+    }
+    if (topSearchClearBtn) {
+      topSearchClearBtn.addEventListener('click', () => {
+        topQuickSearch.value = '';
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.hidden = true;
+        topSearchResults.hidden = true;
+        topSearchClearBtn.hidden = true;
+        renderCategoryControls();
+        renderMenu();
+        topQuickSearch.focus();
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (topSearchResults && !topSearchResults.hidden && !e.target.closest('#top-quick-search') && !e.target.closest('#top-search-results') && !e.target.closest('#top-search-clear-btn')) {
+        topSearchResults.hidden = true;
+      }
+    });
 
     // Event bindings
     document.getElementById('veg-only-toggle').addEventListener('click', (e) => {
