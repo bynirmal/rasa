@@ -231,6 +231,19 @@
           <div id="owner-tables-bar" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-sm"></div>
         </div>
 
+        <!-- Live Table QR Scans Activity Feed -->
+        <div class="rounded-lg bg-charcoal border border-gold-hairline p-md flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <h2 class="font-body text-title-md text-warm-ivory flex items-center gap-xs">
+              <span class="material-symbols-outlined text-royal-gold text-title-md" aria-hidden="true">qr_code_scanner</span>
+              Recent Table QR Scans
+              <span id="qr-scans-count" class="px-2 py-0.5 rounded-full bg-surface-elevated border border-gold-hairline text-royal-gold text-[11px] tabular-nums">0</span>
+            </h2>
+            <span class="text-label-sm text-ivory-dim">Auto-logged live whenever a customer scans <code class="font-mono text-royal-gold">?table=1..12</code></span>
+          </div>
+          <div id="qr-scans-list" class="flex flex-wrap gap-sm"></div>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-md">
           <div>
             <h1 class="font-headline text-headline-md text-warm-ivory">Live Kitchen &amp; Table Order Queue</h1>
@@ -294,6 +307,7 @@
     let orders = [];
     let tables = [];
     let reservations = [];
+    let qrScans = [];
     let statusFilter = 'ALL';
 
     function checkAuth() {
@@ -450,6 +464,31 @@
           </button>
         `;
       }).join('');
+    }
+
+    function getDeviceLabel(ua) {
+      if (!ua) return 'Device';
+      if (/iPhone|iPad/i.test(ua)) return 'iPhone/iPad';
+      if (/Android/i.test(ua)) return 'Android';
+      return 'Browser';
+    }
+
+    function renderQrScans() {
+      const list = document.getElementById('qr-scans-list');
+      const countEl = document.getElementById('qr-scans-count');
+      if (countEl) countEl.textContent = qrScans.length;
+      if (!list) return;
+      if (qrScans.length === 0) {
+        list.innerHTML = `<span class="text-label-sm text-ivory-dim">No QR scans logged yet. Open any table link (?table=1..12) to see it appear here live.</span>`;
+        return;
+      }
+      list.innerHTML = qrScans.slice(0, 12).map(s => `
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-obsidian border border-gold-hairline text-label-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-royal-gold"></span>
+          <span class="font-semibold text-royal-gold">Table ${s.table_number}</span>
+          <span class="text-ivory-dim">${getDeviceLabel(s.user_agent)} • ${RasaDB.formatRelativeTime(s.scanned_at)}</span>
+        </span>
+      `).join('');
     }
 
     function renderQrGrid() {
@@ -636,16 +675,19 @@
 
     async function loadAllData() {
       try {
-        const [ordData, tblData, resData] = await Promise.all([
+        const [ordData, tblData, resData, scanData] = await Promise.all([
           RasaDB.fetchOrders(),
           RasaDB.fetchTables(),
-          RasaDB.fetchReservations()
+          RasaDB.fetchReservations(),
+          RasaDB.fetchQrScans(20)
         ]);
         orders = ordData;
         tables = tblData;
         reservations = resData;
+        qrScans = scanData;
         renderOrders();
         renderOwnerTablesBar();
+        renderQrScans();
         renderQrGrid();
         renderReservations();
       } catch (err) {
@@ -657,7 +699,7 @@
 
     // Cross-tab localStorage listener (instant same-browser sync)
     window.addEventListener('storage', (e) => {
-      if (e.key === 'rasa_live_orders' || e.key === 'rasa_reservations') {
+      if (e.key === 'rasa_live_orders' || e.key === 'rasa_reservations' || e.key === 'rasa_qr_scans') {
         loadAllData();
       }
     });
@@ -668,6 +710,12 @@
         onOrders: () => loadAllData(),
         onReservations: () => loadAllData(),
         onTables: () => loadAllData(),
+        onQrScans: (payload) => {
+          loadAllData();
+          if (payload && payload.new && payload.new.table_number) {
+            showTableToast(`Table ${payload.new.table_number} QR scanned just now!`);
+          }
+        },
         onStatus: (status) => {
           const label = document.getElementById('realtime-label');
           const dot = document.getElementById('realtime-dot');

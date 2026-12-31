@@ -205,6 +205,53 @@
     return data;
   }
 
+  async function logQrScan(tableNumber, source = 'qr') {
+    const t = Number(tableNumber);
+    if (!t || t < 1 || t > cfg.TOTAL_TABLES) return null;
+
+    // Short 10s debounce per table in the same tab to prevent accidental duplicate inserts
+    try {
+      const key = `rasa_last_scan_t${t}`;
+      const last = Number(sessionStorage.getItem(key) || '0');
+      if (Date.now() - last < 10000) return null;
+      sessionStorage.setItem(key, String(Date.now()));
+    } catch (_) {}
+
+    const ua = (navigator.userAgent || '').slice(0, 120);
+    const record = {
+      table_number: t,
+      source,
+      user_agent: ua
+    };
+
+    try {
+      const existing = JSON.parse(localStorage.getItem('rasa_qr_scans') || '[]');
+      existing.unshift({ ...record, scanned_at: new Date().toISOString() });
+      localStorage.setItem('rasa_qr_scans', JSON.stringify(existing.slice(0, 30)));
+    } catch (_) {}
+
+    const sb = getClient();
+    if (!sb) return record;
+    const { data, error } = await sb.from('qr_scans').insert(record).select().single();
+    if (error) {
+      console.warn('QR scan log error:', error.message);
+      return null;
+    }
+    return data;
+  }
+
+  async function fetchQrScans(limit = 20) {
+    const sb = getClient();
+    if (!sb) throw new Error('Supabase SDK not loaded');
+    const { data, error } = await sb
+      .from('qr_scans')
+      .select('*')
+      .order('scanned_at', { ascending: false })
+      .limit(limit);
+    if (error) throw error;
+    return data || [];
+  }
+
   function subscribeRealtime(handlers) {
     const sb = getClient();
     if (!sb) return null;
@@ -218,6 +265,9 @@
       })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'restaurant_tables' }, (payload) => {
         if (handlers.onTables) handlers.onTables(payload);
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'qr_scans' }, (payload) => {
+        if (handlers.onQrScans) handlers.onQrScans(payload);
       })
       .subscribe((status) => {
         if (handlers.onStatus) handlers.onStatus(status);
@@ -239,6 +289,8 @@
     fetchReservations,
     createReservation,
     updateReservationStatus,
+    logQrScan,
+    fetchQrScans,
     subscribeRealtime
   };
 })();

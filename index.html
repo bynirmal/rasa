@@ -1085,8 +1085,15 @@
 
     // Bootstrap from Supabase
     async function init() {
+      const hadTableParam = new URLSearchParams(window.location.search).has('table');
       loadCartForTable(activeTable);
       updateTableUI();
+
+      // Automatically record QR scan in Supabase when opened via ?table=1..12
+      if (hadTableParam) {
+        RasaDB.logQrScan(activeTable, 'qr').catch(() => {});
+      }
+
       try {
         const [items, tbls] = await Promise.all([RasaDB.fetchMenuItems(), RasaDB.fetchTables()]);
         menuItems = items;
