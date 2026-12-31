@@ -534,19 +534,15 @@
     <form id="owner-login-form" class="flex flex-col gap-md">
       <div>
         <label for="owner-username" class="block font-body text-label-sm text-ivory-muted mb-xs">Username</label>
-        <input id="owner-username" type="text" placeholder="admin" required autocomplete="username" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+        <input id="owner-username" type="text" placeholder="Enter username" required autocomplete="username" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
       </div>
 
       <div>
         <label for="owner-password" class="block font-body text-label-sm text-ivory-muted mb-xs">Password</label>
-        <input id="owner-password" type="password" placeholder="rasa123" required autocomplete="current-password" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+        <input id="owner-password" type="password" placeholder="Enter password" required autocomplete="current-password" class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm font-body text-body-md focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
       </div>
 
-      <p id="owner-login-error" hidden class="text-label-sm text-nonveg bg-nonveg/10 border border-nonveg/40 rounded-DEFAULT px-sm py-xs">Invalid credentials. Demo login: admin / rasa123</p>
-
-      <div class="rounded-DEFAULT bg-obsidian border border-outline px-sm py-xs text-label-sm text-ivory-dim">
-        Demo credentials: <span class="font-mono text-royal-gold">admin</span> / <span class="font-mono text-royal-gold">rasa123</span>
-      </div>
+      <p id="owner-login-error" hidden class="text-label-sm text-nonveg bg-nonveg/10 border border-nonveg/40 rounded-DEFAULT px-sm py-xs">Invalid username or password. Please try again.</p>
 
       <button type="submit" class="mt-sm w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors duration-state-change">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>

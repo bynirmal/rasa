@@ -104,16 +104,13 @@
       <form id="gate-login-form" class="flex flex-col gap-md">
         <div>
           <label for="gate-user" class="block text-label-sm text-ivory-muted mb-xs">Username</label>
-          <input id="gate-user" type="text" placeholder="admin" required class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+          <input id="gate-user" type="text" placeholder="Enter username" required class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
         </div>
         <div>
           <label for="gate-pass" class="block text-label-sm text-ivory-muted mb-xs">Password</label>
-          <input id="gate-pass" type="password" placeholder="rasa123" required class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
+          <input id="gate-pass" type="password" placeholder="Enter password" required class="w-full rounded-DEFAULT bg-obsidian border border-gold-hairline text-warm-ivory px-md py-sm focus:border-royal-gold focus:ring-1 focus:ring-royal-gold">
         </div>
-        <p id="gate-error" hidden class="text-label-sm text-nonveg bg-nonveg/10 border border-nonveg/40 rounded-DEFAULT px-sm py-xs">Invalid credentials. Use admin / rasa123</p>
-        <div class="rounded-DEFAULT bg-obsidian border border-outline px-sm py-xs text-label-sm text-ivory-dim">
-          Demo login: <span class="font-mono text-royal-gold">admin</span> / <span class="font-mono text-royal-gold">rasa123</span>
-        </div>
+        <p id="gate-error" hidden class="text-label-sm text-nonveg bg-nonveg/10 border border-nonveg/40 rounded-DEFAULT px-sm py-xs">Invalid username or password. Please try again.</p>
         <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-royal-gold text-on-royal-gold font-body text-label-lg hover:bg-gold-bright transition-colors">
           <span class="material-symbols-outlined text-title-md">login</span>
           <span>Sign In to Live Display</span>
