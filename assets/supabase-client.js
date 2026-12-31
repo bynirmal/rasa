@@ -83,6 +83,9 @@
   }
 
   async function closeTableOrders(tableNumber) {
+    if (sessionStorage.getItem('rasa_owner_auth') !== 'true') {
+      throw new Error('Only the owner can close a table.');
+    }
     const sb = getClient();
     if (!sb) return null;
     const { error } = await sb
@@ -97,6 +100,10 @@
   async function setTableStatus(tableNumber, status) {
     const sb = getClient();
     if (!sb) return null;
+    // Only the owner may mark a table Empty/Free (close it)
+    if (status === 'Free' && sessionStorage.getItem('rasa_owner_auth') !== 'true') {
+      throw new Error('Only the owner can close or free a table.');
+    }
     const { data, error } = await sb
       .from('restaurant_tables')
       .update({ status })

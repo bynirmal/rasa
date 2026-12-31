@@ -259,7 +259,10 @@
             </div>
           </div>
           <div id="table-orders-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md"></div>
-          <p class="text-label-sm text-ivory-dim">Your ordered items remain visible here with live kitchen status until the table is closed. Payment will be collected by your waiter.</p>
+          <p class="text-label-sm text-ivory-dim flex items-center gap-xs">
+            <span class="material-symbols-outlined text-body-md text-royal-gold" aria-hidden="true">lock</span>
+            This order session stays locked to Table <span id="table-lock-num">1</span> and can only be closed by the owner after payment. Payment will be collected by your waiter.
+          </p>
         </div>
       </section>
 
@@ -761,11 +764,19 @@
 
     function renderTableSelector() {
       const grid = document.getElementById('table-selector-grid');
-      grid.innerHTML = tables.map(t => {
+      const isLocked = tableOpenOrders && tableOpenOrders.length > 0;
+      const lockBanner = isLocked
+        ? `<div class="col-span-full mb-xs p-sm rounded-DEFAULT bg-status-pending/10 border border-status-pending text-status-pending text-label-sm flex items-center gap-xs">
+             <span class="material-symbols-outlined text-body-md shrink-0">lock</span>
+             <span>Table ${activeTable} has an active order and cannot be changed or closed until the owner closes it after payment.</span>
+           </div>`
+        : '';
+      grid.innerHTML = lockBanner + tables.map(t => {
         const selected = t.table_number === activeTable;
         const occ = t.status === 'Occupied';
+        const disabled = isLocked && !selected;
         return `
-          <button type="button" onclick="selectTable(${t.table_number})" class="p-md rounded-lg border text-left flex flex-col gap-xs transition-colors ${selected ? 'bg-royal-gold text-on-royal-gold border-royal-gold' : 'bg-obsidian text-warm-ivory border-gold-hairline hover:border-royal-gold'}">
+          <button type="button" ${disabled ? 'disabled' : `onclick="selectTable(${t.table_number})"`} class="p-md rounded-lg border text-left flex flex-col gap-xs transition-colors ${selected ? 'bg-royal-gold text-on-royal-gold border-royal-gold' : (disabled ? 'bg-obsidian/40 text-ivory-dim border-outline/50 opacity-40 cursor-not-allowed' : 'bg-obsidian text-warm-ivory border-gold-hairline hover:border-royal-gold')}">
             <div class="flex items-center justify-between w-full">
               <span class="font-headline text-title-lg">T${t.table_number}</span>
               <span class="w-2.5 h-2.5 rounded-full ${selected ? 'bg-on-royal-gold' : (occ ? 'bg-status-pending' : 'bg-veg')}"></span>
@@ -777,6 +788,9 @@
     }
 
     window.selectTable = function (num) {
+      if (tableOpenOrders && tableOpenOrders.length > 0 && Number(num) !== Number(activeTable)) {
+        return;
+      }
       activeTable = Number(num);
       loadCartForTable(activeTable);
       updateTableUI();
@@ -1262,6 +1276,8 @@
       }
       section.hidden = false;
       heading.textContent = `Your Ordered Items (Table ${activeTable})`;
+      const lockNumEl = document.getElementById('table-lock-num');
+      if (lockNumEl) lockNumEl.textContent = String(activeTable);
       const runningTotal = tableOpenOrders.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
       totalEl.textContent = RasaDB.formatINR(runningTotal);
 
